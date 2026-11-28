@@ -4,6 +4,7 @@ import { ehAdmin, supabaseAdmin } from "@/lib/admin";
 import { supabaseServer } from "@/lib/supabase/server";
 import { PLANOS } from "@/lib/planos";
 import { asaas, asaasConfigurado, asaasProducao, tokenWebhookAsaas } from "@/lib/asaas";
+import { registrarNumeroWhatsApp, situacaoNumeroWhatsApp } from "@/lib/whatsapp";
 
 type WebhookAsaas = { id: string; url: string; enabled: boolean; interrupted: boolean };
 const urlAvisos = (req: Request) => `${new URL(req.url).origin.replace("://aurismed", "://www.aurismed")}/api/assinatura/webhook`;
@@ -111,6 +112,7 @@ export async function GET(req: Request) {
     movimentos,
     cobrancaAtiva: !!cfg?.cobranca_ativa, cobrancaDesde: cfg?.cobranca_desde || null,
     asaas: await situacaoAsaas(req),
+    whatsapp: await situacaoNumeroWhatsApp(),
     resumo: {
       mrr, recebidoMes, profissionais: clientes.length,
       pagantes: pagantes.length,
@@ -136,7 +138,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const user = await dono();
   if (!user) return naoExiste();
-  const b = (await req.json().catch(() => null)) as { acao?: string; uid?: string; dias?: number; motivo?: string; ativa?: boolean } | null;
+  const b = (await req.json().catch(() => null)) as { acao?: string; uid?: string; dias?: number; motivo?: string; ativa?: boolean; pin?: string } | null;
   const sb = supabaseAdmin();
 
   if (b?.acao === "cobranca") {
@@ -146,6 +148,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, mensagem: ativa ? "Cobrança dos planos ligada. Os profissionais sem plano entram nos 10 dias de teste." : "Cobrança dos planos desligada. Todos usam o Auris liberado." });
   }
 
+  if (b?.acao === "registrar_whatsapp") {
+    const r = await registrarNumeroWhatsApp(String(b.pin || ""));
+    if (!r.ok) return NextResponse.json({ erro: `A Meta recusou o registro: ${r.erro}` }, { status: 400 });
+    return NextResponse.json({ ok: true, mensagem: "Número do WhatsApp registrado. O envio automático já pode ser testado." });
+  }
   if (b?.acao === "conectar_asaas") {
     if (!asaasConfigurado()) return NextResponse.json({ erro: "Coloque a chave do Asaas (ASAAS_API_KEY) no Vercel primeiro." }, { status: 400 });
     const corpo = {

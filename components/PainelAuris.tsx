@@ -12,6 +12,7 @@ type Prof = {
 type Dados = {
   cobrancaAtiva: boolean; cobrancaDesde: string | null;
   asaas?: { configurado: boolean; producao: boolean; avisos: boolean; erro: string | null };
+  whatsapp?: { configurado: boolean; numero?: string; nome?: string; registrado?: boolean; erro?: string };
   resumo: Record<string, number>;
   meses: { nome: string; valor: number }[];
   profissionais: Prof[];
@@ -237,6 +238,16 @@ export default function PainelAuris() {
         </div>
       )}
 
+      {d.whatsapp && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>WhatsApp automático</h2>
+          <p style={{ marginTop: 0 }}>
+            {!d.whatsapp.configurado ? "Sem chave da Meta." : d.whatsapp.erro ? `Meta: ${d.whatsapp.erro}` : <>Número que envia: <b>{d.whatsapp.numero}</b>{d.whatsapp.nome ? ` (${d.whatsapp.nome})` : ""} · <b>{d.whatsapp.registrado ? "registrado, enviando" : "não registrado"}</b></>}
+          </p>
+          {d.whatsapp.configurado && !d.whatsapp.erro && !d.whatsapp.registrado && <RegistrarWhats enviando={enviando} agir={agir} />}
+        </div>
+      )}
+
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Cobrança dos planos</h2>
         {d.asaas && (
@@ -266,6 +277,17 @@ export default function PainelAuris() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function RegistrarWhats({ enviando, agir }: { enviando: boolean; agir: (c: Record<string, unknown>) => void }) {
+  const [pin, setPin] = useState("");
+  return (
+    <div>
+      <label htmlFor="pin-whats" style={{ marginTop: 0 }}>Crie um PIN de 6 números para o número (guarde, a Meta pede na troca de número)</label>
+      <input id="pin-whats" type="password" inputMode="numeric" maxLength={6} autoComplete="off" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
+      <button type="button" style={{ marginTop: 10 }} disabled={enviando || pin.length !== 6} onClick={() => agir({ acao: "registrar_whatsapp", pin })}>{enviando ? "Registrando" : "Registrar número"}</button>
     </div>
   );
 }

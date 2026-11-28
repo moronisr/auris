@@ -61,3 +61,31 @@ export async function enviarModelo(
     return { ok: false, erro: "Não consegui falar com o WhatsApp agora. Tente de novo." };
   }
 }
+
+const grafo = (caminho: string, init?: RequestInit) =>
+  fetch(`https://graph.facebook.com/${process.env.WHATSAPP_API_VERSION || "v23.0"}/${caminho}`, {
+    ...init, headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" }, cache: "no-store",
+  });
+
+/** Situação do número que envia (para o Painel do Auris). Não expõe a chave. */
+export async function situacaoNumeroWhatsApp(): Promise<{ configurado: boolean; numero?: string; nome?: string; registrado?: boolean; erro?: string }> {
+  if (!whatsappAtivo()) return { configurado: false };
+  try {
+    const r = await grafo(`${process.env.WHATSAPP_PHONE_ID}?fields=display_phone_number,verified_name,platform_type,status`);
+    const d = await r.json();
+    if (!r.ok) return { configurado: true, erro: d?.error?.message || `código ${r.status}` };
+    return { configurado: true, numero: d.display_phone_number, nome: d.verified_name, registrado: d.platform_type === "CLOUD_API" };
+  } catch {
+    return { configurado: true, erro: "Meta sem resposta." };
+  }
+}
+
+/** Registra o número na API da Meta (só pela API dá para registrar). O PIN de 6 dígitos vira a verificação em duas etapas do número. */
+export async function registrarNumeroWhatsApp(pin: string): Promise<{ ok: true } | { ok: false; erro: string }> {
+  if (!whatsappAtivo()) return { ok: false, erro: "WhatsApp não configurado." };
+  if (!/^\d{6}$/.test(pin)) return { ok: false, erro: "O PIN precisa ter 6 números." };
+  const r = await grafo(`${process.env.WHATSAPP_PHONE_ID}/register`, { method: "POST", body: JSON.stringify({ messaging_product: "whatsapp", pin }) });
+  const d = await r.json().catch(() => null);
+  if (r.ok && d?.success !== false) return { ok: true };
+  return { ok: false, erro: d?.error?.error_data?.details || d?.error?.message || `código ${r.status}` };
+}
