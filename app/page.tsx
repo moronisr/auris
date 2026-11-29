@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { horariosLivres, limparAgenda, limparExcecoes } from "@/lib/agenda";
+import { separarObs } from "@/lib/cancelamento";
 import { supabaseServer } from "@/lib/supabase/server";
 import { MODELOS } from "@/lib/modelos";
 import { AjudaConvite, AjudaLink } from "@/components/AjudaInicio";
@@ -11,7 +12,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
   const busca = String((await searchParams)?.q || "").trim().slice(0, 80);
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
-  const { data: perfil } = await sb.from("profissionais").select("nome, slug, agenda_ativa, agenda, agenda_excecoes, duracao_consulta, antecedencia_horas, mp_conectado").eq("id", user!.id).maybeSingle();
+  const { data: perfil } = await sb.from("profissionais").select("nome, slug, agenda_ativa, agenda, agenda_excecoes, duracao_consulta, antecedencia_horas, mp_conectado, cancelamento_obs").eq("id", user!.id).maybeSingle();
   const { data: registros } = await sb
     .from("registros")
     .select("id, created_at, modelo, paciente_nome, retorno_data, corrigido_pelo_medico")
@@ -62,6 +63,11 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
           </div>
         );
       })()}
+      {perfil && !separarObs(perfil.cancelamento_obs).whats && (
+        <div className="aviso" style={{ marginBottom: 14 }}>
+          Falta o WhatsApp para o paciente remarcar. <Link href="/perfil#pagina">Preencher</Link>
+        </div>
+      )}
       <AjudaConvite novato={total === 0} />
 
       <div className="escolhas">

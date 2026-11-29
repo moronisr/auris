@@ -81,6 +81,7 @@ const PASSOS_PERFIL: Passo[] = [
   { alvo: "pf-link", texto: "Este é o link da sua página. Escolha um nome simples, como dra-ana." },
   { alvo: "pf-valor", texto: "Coloque o valor, a duração e com quanta antecedência o paciente pode marcar." },
   { alvo: "pf-cancelar", texto: "Defina até quando o paciente pode cancelar e receber o valor de volta." },
+  { alvo: "pf-whats", texto: "Coloque o WhatsApp do consultório. Em todo cancelamento, o paciente toca nele para remarcar. Não deixe em branco." },
   { alvo: "pf-abrir", texto: "Marque para abrir a agenda. Fechada, ninguém marca." },
   { alvo: "pf-salvar-agenda", texto: "Toque em Salvar e depois em Próximo." },
   { alvo: "pf-divulgar", texto: "Veja como o paciente vê a sua página ou copie o link para divulgar.", espera: "Depois de salvar, aparecem aqui os botões para ver e copiar o seu link." },

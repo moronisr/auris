@@ -216,6 +216,12 @@ export default function AgendaOnline({ nome, parte }: { nome: string; parte: Par
 
   if (parte === "pagina") return (
     <div className="card" id="agenda-online">
+      {!e.agenda_ativa && !separarObs(e.cancelamento_obs).whats && (
+        <div className="aviso" role="status" style={{ marginBottom: 14 }}>
+          <b>Seus pacientes ainda não têm como remarcar sozinhos.</b>
+          <div style={{ marginTop: 4 }}>Preencha o WhatsApp para remarcação abaixo, ou abra a agenda online. Assim, em todo cancelamento, o paciente vê o botão para remarcar.</div>
+        </div>
+      )}
       <label htmlFor="ag-slug" style={{ marginTop: 0 }}>Link da sua página</label>
       <div className="link-prefixo">
         <span>{origem.replace(/^https?:\/\//, "")}/</span>
@@ -255,7 +261,7 @@ export default function AgendaOnline({ nome, parte }: { nome: string; parte: Par
         return (
           <>
             <label htmlFor="ag-whats" style={{ marginTop: 12 }}>WhatsApp para o paciente remarcar</label>
-            <input id="ag-whats" inputMode="tel" placeholder="(91) 99999-9999" value={whatsCampo ?? mascaraTelefone(whats)} onChange={(x) => { setWhatsCampo(mascaraTelefone(x.target.value)); set({ cancelamento_obs: juntarObs(x.target.value, recado) || "" }); }} />
+            <input id="ag-whats" data-ajuda="pf-whats" inputMode="tel" placeholder="(91) 99999-9999" value={whatsCampo ?? mascaraTelefone(whats)} onChange={(x) => { setWhatsCampo(mascaraTelefone(x.target.value)); set({ cancelamento_obs: juntarObs(x.target.value, recado) || "" }); }} />
             {verRecado || recado ? (
               <>
                 <label htmlFor="ag-cancel-obs" style={{ marginTop: 12 }}>Recado aos pacientes (opcional)</label>
