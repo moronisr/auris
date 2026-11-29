@@ -10,7 +10,7 @@ import {
   dataCurta, linkWhatsApp, mensagemConvite, mensagemLembrete, novoCodigo, type Teleconsulta,
 } from "@/lib/teleconsulta";
 
-type Prof = { nome: string; pix_chave: string | null; cartao_link: string | null };
+type Prof = { nome: string; pix_chave: string | null; cartao_link: string | null; mp_conectado?: boolean | null };
 
 function Selo({ ok, texto, alerta }: { ok: boolean; texto: string; alerta?: boolean }) {
   return <span className={ok ? "selo selo-ok" : alerta ? "selo selo-alerta" : "selo"}>{texto}</span>;
@@ -63,7 +63,7 @@ export default function Teleconsultas() {
       const sb = supabaseBrowser();
       const { data: { user } } = await sb.auth.getUser();
       if (!user) return;
-      const { data } = await sb.from("profissionais").select("nome, pix_chave, cartao_link").eq("id", user.id).maybeSingle();
+      const { data } = await sb.from("profissionais").select("nome, pix_chave, cartao_link, mp_conectado").eq("id", user.id).maybeSingle();
       setProf((data as Prof) ?? { nome: "", pix_chave: null, cartao_link: null });
     })();
     carregar();
@@ -86,8 +86,10 @@ export default function Teleconsultas() {
     const cartao = form.cartao.trim() ? linkPagamentoValido(form.cartao) : null;
     if (form.cartao.trim() && !cartao) return setErro("O link de pagamento por cartão precisa começar com https://");
     // Teleconsulta paga oferece sempre as três formas: Pix, crédito e débito.
-    if (valor && !prof?.pix_chave) return setErro("Para cobrar antes da consulta, cadastre a sua chave Pix em Perfil.");
-    if (valor && !prof?.cartao_link && !cartao) return setErro("Para o paciente poder pagar no cartão de crédito ou de débito, cadastre o seu link de pagamento por cartão em Perfil (ou cole um link no campo abaixo do valor).");
+    // Com a conta de pagamento conectada (Mercado Pago ou PagBank), o paciente paga Pix, crédito e débito pelo Auris: não precisa de chave nem de link.
+    const online = !!prof?.mp_conectado;
+    if (valor && !online && !prof?.pix_chave) return setErro("Para cobrar antes da consulta, cadastre a sua chave Pix em Perfil.");
+    if (valor && !online && !prof?.cartao_link && !cartao) return setErro("Para o paciente poder pagar no cartão de crédito ou de débito, cadastre o seu link de pagamento por cartão em Perfil (ou cole um link no campo abaixo do valor).");
     setSalvando(true);
     const { data, error } = await supabaseBrowser().from("teleconsultas").insert({
       paciente_nome: form.nome.trim(),
@@ -148,7 +150,7 @@ export default function Teleconsultas() {
       )}
 
 
-      {prof && (!prof.pix_chave || !prof.cartao_link) && (
+      {prof && !prof.mp_conectado && (!prof.pix_chave || !prof.cartao_link) && (
         <div className="aviso">Para o paciente pagar antes da consulta por Pix, cartão de crédito ou cartão de débito, cadastre {!prof.pix_chave && !prof.cartao_link ? "a sua chave Pix e o seu link de pagamento por cartão" : !prof.pix_chave ? "a sua chave Pix" : "o seu link de pagamento por cartão"} em <Link href="/perfil">Perfil</Link>. O pagamento vai direto para a sua conta.</div>
       )}
 
@@ -184,7 +186,7 @@ export default function Teleconsultas() {
             <label htmlFor="tc-valor">Valor (vazio = sem cobrança)</label>
             <input id="tc-valor" inputMode="decimal" placeholder="150,00" value={form.valor} onChange={(e) => setForm({ ...form, valor: e.target.value })} />
           </div>
-          {form.valor.trim() && (
+          {form.valor.trim() && !prof?.mp_conectado && (
             <div style={{ gridColumn: "1 / -1" }}>
               <label htmlFor="tc-cartao">Link de pagamento por cartão (crédito e débito) para este valor</label>
               <input id="tc-cartao" inputMode="url" placeholder={prof?.cartao_link ? "Vazio = usar o link do seu perfil" : "https://"} value={form.cartao} onChange={(e) => setForm({ ...form, cartao: e.target.value })} />
