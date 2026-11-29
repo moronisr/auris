@@ -26,11 +26,18 @@ export async function POST(req: Request) {
   const profissional = prof?.nome || "o profissional";
 
   if (p.tipo === "convite" || p.tipo === "lembrete") {
-    const { data: t } = await sb.from("teleconsultas").select("id, paciente_nome, paciente_telefone, inicio, codigo, status").eq("id", p.teleconsultaId).maybeSingle();
+    const { data: t } = await sb.from("teleconsultas").select("id, paciente_nome, paciente_telefone, inicio, codigo, status, pagamento_status, reserva_expira_em").eq("id", p.teleconsultaId).maybeSingle();
     if (!t) return NextResponse.json({ erro: "Teleconsulta não encontrada." }, { status: 404 });
     if (t.status === "cancelada" || t.status === "encerrada") return NextResponse.json({ erro: "Esta teleconsulta não está mais ativa." }, { status: 409 });
     if (!t.paciente_telefone) return NextResponse.json({ erro: "Cadastre o WhatsApp do paciente." }, { status: 400 });
-    const r = await enviarModelo(p.tipo, t.paciente_telefone, [t.paciente_nome.split(" ")[0], profissional, dataParaMensagem(t.inicio)], t.codigo);
+    const textos = [t.paciente_nome.split(" ")[0], profissional, dataParaMensagem(t.inicio)];
+    let r: Awaited<ReturnType<typeof enviarModelo>> | null = null;
+    // Pagamento pendente: o convite já pede o pagamento e mostra o prazo. Se a Meta ainda não aprovou esse modelo, usa o convite normal.
+    if (p.tipo === "convite" && t.pagamento_status === "pendente" && t.reserva_expira_em) {
+      r = await enviarModelo("convite_pagamento", t.paciente_telefone, [...textos, dataParaMensagem(t.reserva_expira_em)], t.codigo);
+      if (!r.ok && /não foi aprovado/.test(r.erro)) r = null;
+    }
+    if (!r) r = await enviarModelo(p.tipo, t.paciente_telefone, textos, t.codigo);
     if (!r.ok) return NextResponse.json({ erro: r.erro }, { status: 502 });
     await sb.from("teleconsultas").update(p.tipo === "convite" ? { convite_whatsapp_em: new Date().toISOString() } : { lembrete_manual_em: new Date().toISOString() }).eq("id", t.id);
     return NextResponse.json({ ok: true });

@@ -4,6 +4,9 @@
  */
 export const MODELOS_WHATSAPP = {
   convite: "auris_convite_teleconsulta",
+  // Consulta com pagamento pendente: "Olá, {{1}}. Sua teleconsulta com {{2}} está marcada para {{3}}. Para confirmar, faça o pagamento até {{4}} pelo botão abaixo."
+  // Botão "Pagar e confirmar" -> https://www.aurismed.com.br/t/{{1}}
+  convite_pagamento: "auris_convite_pagamento",
   lembrete: "auris_lembrete_teleconsulta",
   documentos: "auris_documentos_consulta",
   cancelamento: "auris_cancelamento_teleconsulta",

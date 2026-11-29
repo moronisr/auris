@@ -194,7 +194,7 @@ export default function SalaPaciente({ params }: { params: Promise<{ codigo: str
   if (info.status === "cancelada") return (
     <div className="paciente">{cabecalho}
       <h1>Consulta cancelada</h1>
-      <p className="muted">{info.cancelado_por === "paciente" ? "Você cancelou esta teleconsulta." : "Esta teleconsulta foi cancelada pelo consultório."}</p>
+      <p className="muted">{info.cancelado_por === "paciente" ? "Você cancelou esta teleconsulta." : info.cancelado_por === "prazo" ? "Esta teleconsulta foi cancelada porque o pagamento não foi feito no prazo. O horário foi liberado." : "Esta teleconsulta foi cancelada pelo consultório."}</p>
       {info.pagamento_status === "devolvido" && (
         <div className="card">
           <div className="ok" role="status"><b>Valor devolvido</b><div style={{ marginTop: 4 }}>Devolvemos {reais(Number(info.devolucao_valor ?? info.valor ?? 0))}{info.devolvido_em ? ` em ${new Date(info.devolvido_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : ""}.</div></div>
@@ -300,7 +300,7 @@ export default function SalaPaciente({ params }: { params: Promise<{ codigo: str
             info.pagamento_status === "informado" ? (
               <div className="aviso" role="status" style={{ marginBottom: 0 }}><b>Conferindo o seu pagamento.</b> Você avisou que pagou e o consultório foi avisado. Continuamos conferindo com o banco: assim que o pagamento for localizado, esta página libera a consulta sozinha. Guarde o comprovante do seu banco e não pague de novo.</div>
             ) : reservaVencida ? (
-              <p style={{ marginBottom: 0 }}>O prazo de 30 minutos para pagar este horário terminou e ele foi liberado. Volte à página do profissional e escolha um novo horário.</p>
+              <p style={{ marginBottom: 0 }}>O prazo para pagar esta consulta terminou e o horário foi liberado. Para marcar de novo, fale com o consultório ou escolha um novo horário na página do profissional.</p>
             ) : cartaoOnline && info.pagamento_status !== "confirmado" ? (
               <>
                 <p className="muted">Pague <b style={{ color: "var(--tinta)" }}>{reais(Number(info.valor))}</b> no cartão de {cartaoOnline.metodo === "credito" ? "crédito, à vista" : "débito"}. Os dados do cartão ficam só no Mercado Pago; o Auris não vê nem guarda. Não precisa de conta no Mercado Pago.</p>
@@ -346,7 +346,7 @@ export default function SalaPaciente({ params }: { params: Promise<{ codigo: str
                   <button type="button" className="opcao" disabled={abrindoPg} onClick={() => pagarOnline("debito")}>Cartão de débito</button>
                 </div>
                 <p className="muted">{abrindoPg ? "Abrindo a página de pagamento segura." : "Você paga aqui mesmo, pelo app do seu banco (Pix) ou com o seu cartão, sem precisar de conta em outra instituição. Os dados do cartão não passam pelo Auris."}</p>
-                {info.reserva_expira_em && <p className="muted" style={{ marginBottom: 0 }}>Seu horário fica reservado até as {new Date(info.reserva_expira_em).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}.</p>}
+                {info.reserva_expira_em && <p className="muted" style={{ marginBottom: 0 }}>Para confirmar, pague até {new Date(info.reserva_expira_em).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}. Depois disso, o horário é liberado.</p>}
               </>
             )
           ) : info.pagamento_status === "informado" ? (

@@ -90,6 +90,12 @@ export default function Teleconsultas() {
     const online = !!prof?.mp_conectado;
     if (valor && !online && !prof?.pix_chave) return setErro("Para cobrar antes da consulta, cadastre a sua chave Pix em Perfil.");
     if (valor && !online && !prof?.cartao_link && !cartao) return setErro("Para o paciente poder pagar no cartão de crédito ou de débito, cadastre o seu link de pagamento por cartão em Perfil (ou cole um link no campo abaixo do valor).");
+    // Pagamento sempre antecipado: com pagamento online, o paciente tem até 24 horas (ou até 2 horas antes da consulta) para pagar.
+    // Sem pagamento no prazo, o Auris cancela sozinho e libera o horário.
+    const agoraMs = Date.now();
+    const prazoPagar = valor && online
+      ? new Date(Math.min(Math.max(Math.min(agoraMs + 24 * 3600e3, inicio.getTime() - 2 * 3600e3), agoraMs + 30 * 60e3), inicio.getTime())).toISOString()
+      : null;
     setSalvando(true);
     const { data, error } = await supabaseBrowser().from("teleconsultas").insert({
       paciente_nome: form.nome.trim(),
@@ -99,6 +105,7 @@ export default function Teleconsultas() {
       valor: valor || null,
       pagamento_status: valor ? "pendente" : "isento",
       cartao_link: valor ? cartao : null,
+      reserva_expira_em: prazoPagar,
       codigo: novoCodigo(),
     }).select("*").single();
     setSalvando(false);
@@ -228,7 +235,7 @@ export default function Teleconsultas() {
           <div className="selos">
             {t.pagamento_alerta === "aguardando_paciente" && <Selo ok={false} alerta texto="Cancelada pelo consultório: aguardando o paciente (remarcar ou devolver)" />}
             {t.origem === "pagina" && <Selo ok texto="Agendada pela sua página" />}
-            {t.origem === "pagina" && t.pagamento_status === "pendente" && <Selo ok={false} alerta texto="Reservado, aguardando pagamento" />}
+            {t.pagamento_status === "pendente" && t.reserva_expira_em && <Selo ok={false} alerta texto={`Aguardando pagamento até ${new Date(t.reserva_expira_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}`} />}
             {t.pagamento_alerta && t.pagamento_alerta !== "aguardando_paciente" && <Selo ok={false} alerta texto={t.pagamento_alerta === "duplicado" ? "Pagamento em duplicidade: devolver" : t.pagamento_alerta === "devolucao_pendente" ? "Devolução pedida: devolver ao paciente" : t.pagamento_alerta === "contestacao" ? "Pagamento contestado: responder" : t.pagamento_alerta === "chargeback" ? "Valor estornado pelo cartão" : "Pago, mas a consulta foi cancelada"} />}
             <Selo ok={!!t.consentimento_em} texto={t.consentimento_em ? "Termo aceito" : "Termo pendente"} />
             {t.pagamento_status !== "isento" && (

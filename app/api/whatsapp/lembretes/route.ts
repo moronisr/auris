@@ -27,7 +27,11 @@ export async function GET(req: Request) {
     { coluna: "lembrete_1h_em", de: iso(0.5 * H), ate: iso(1.25 * H) },
   ] as const;
 
-  const resultado = { enviados: 0, falhas: [] as string[] };
+  // Pagamento antecipado: consulta não paga dentro do prazo é cancelada e o horário volta a ficar livre.
+  const { data: vencidas } = await sb.from("teleconsultas").update({ status: "cancelada", cancelado_por: "prazo" })
+    .eq("pagamento_status", "pendente").lt("reserva_expira_em", new Date(agora).toISOString()).in("status", ["agendada", "confirmada"]).select("id");
+
+  const resultado = { enviados: 0, falhas: [] as string[], canceladasPorPrazo: vencidas?.length ?? 0 };
   const nomes = new Map<string, string>();
 
   for (const j of janelas) {
