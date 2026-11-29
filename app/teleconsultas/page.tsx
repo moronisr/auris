@@ -245,6 +245,7 @@ export default function Teleconsultas() {
             </div>
           )}
           <div className="acoes-ficha" data-ajuda={!criada || criada.id === t.id ? "tc-lista" : undefined} style={{ marginTop: 12 }}>
+            {t.status !== "cancelada" && <>
             <Link className="btn" data-ajuda={!criada || criada.id === t.id ? "tc-abrir" : undefined} href={`/teleconsultas/${t.id}`}>Abrir a sala</Link>
             {whats && t.paciente_telefone && (
               <button type="button" className="btn-sec" onClick={() => enviarWhats("lembrete", t)} disabled={envio[t.id] === "Enviando"}>Enviar lembrete agora</button>
@@ -253,6 +254,7 @@ export default function Teleconsultas() {
             {(!whats || !t.paciente_telefone || (envio[t.id] && !/enviado|Enviando/.test(envio[t.id]))) && (
               <a className="btn btn-sec" href={linkWhatsApp(t.paciente_telefone, mensagemLembrete(t, nomeProf, link(t)))} target="_blank" rel="noreferrer">Enviar lembrete pelo meu WhatsApp</a>
             )}
+            </>}
             <button type="button" className="btn-sec" onClick={() => copiar(t)}>{copiado === t.id ? "Link copiado" : "Copiar link"}</button>
             <CancelarDevolver t={t} onFeito={carregar} />
           </div>
