@@ -435,7 +435,7 @@ export default function SalaPaciente({ params }: { params: Promise<{ codigo: str
       )}
 
       {info.consentimento_em && (
-        <p className="ajuda-link"><Link href={`/t/${codigo}/ajuda`}>Ajuda e política de cancelamento</Link></p>
+        <p className="ajuda-link"><Link href={`/t/${codigo}/ajuda`} aria-label="Ajuda" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4" /><path d="M12 17h.01" /></svg>Ajuda</Link></p>
       )}
     </div>
   );

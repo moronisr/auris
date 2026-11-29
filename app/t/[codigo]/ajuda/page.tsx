@@ -20,6 +20,7 @@ export default function AjudaConsulta({ params }: { params: Promise<{ codigo: st
   const { codigo } = use(params);
   const [info, setInfo] = useState<Info | null | undefined>(undefined);
   const [etapa, setEtapa] = useState<"ver" | "motivo" | "enviando">("ver");
+  const [verPolitica, setVerPolitica] = useState(false);
   const [motivo, setMotivo] = useState("");
   const [erro, setErro] = useState("");
 
@@ -57,6 +58,20 @@ export default function AjudaConsulta({ params }: { params: Promise<{ codigo: st
       <h1>Ajuda da consulta</h1>
       <p className="muted">Consulta com {info.profissional}, {data}.</p>
 
+      {info.status !== "cancelada" && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>Como funciona</h2>
+          <ul className="politica-lista">
+            <li>No dia e horário da consulta, abra o link que você recebeu e toque em Entrar na sala.</li>
+            <li>Permita o uso da câmera e do microfone quando o navegador pedir.</li>
+            <li>Use um lugar silencioso e com boa internet. Fones de ouvido ajudam.</li>
+            <li>Se a imagem travar, feche e abra o link de novo. Você volta para a mesma sala.</li>
+          </ul>
+          {!verPolitica && <button type="button" className="link" style={{ marginTop: 6 }} onClick={() => setVerPolitica(true)}>Política de cancelamento</button>}
+        </div>
+      )}
+
+      {(verPolitica || info.status === "cancelada") && <>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Política de cancelamento e devolução</h2>
         <ul className="politica-lista">{politicaCancelamento(horas, info.cancelamento_obs, info.pagina ? `na página de ${info.profissional}` : null).map((l, i) => <li key={i}>{l}</li>)}</ul>
@@ -98,6 +113,7 @@ export default function AjudaConsulta({ params }: { params: Promise<{ codigo: st
           </>
         )}
       </div>
+      </>}
       {info.status === "cancelada" && !(info.cancelado_por === "profissional" && info.pagamento_status === "confirmado") && <RemarcarConsulta profissional={info.profissional} pagina={info.pagina} obs={info.cancelamento_obs} />}
       {info.status === "cancelada" && info.cancelado_por === "profissional" && info.pagamento_status === "confirmado" && <p className="aviso" style={{ marginTop: 14 }}>Seu pagamento está guardado. Volte para a consulta para remarcar sem custo ou pedir a devolução.</p>}
 
