@@ -1,5 +1,6 @@
 "use client";
 import { useAcesso } from "@/lib/useAcesso";
+import OrbeVoz from "@/components/OrbeVoz";
 import CampoCid from "@/components/CampoCid";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -44,6 +45,7 @@ export default function Novo() {
   const [ficha, setFicha] = useState<Ficha | null>(null);
   const [segundos, setSegundos] = useState(0);
   const gravador = useRef<MediaRecorder | null>(null);
+  const [streamAtivo, setStreamAtivo] = useState<MediaStream | null>(null);
   const partes = useRef<Blob[]>([]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [tele, setTele] = useState<string | null>(null);
@@ -111,6 +113,7 @@ export default function Novo() {
       mr.ondataavailable = (e) => e.data.size && partes.current.push(e.data);
       mr.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
+        setStreamAtivo(null);
         enviar(new Blob(partes.current, { type: mr.mimeType || "audio/webm" }));
       };
       mr.start(1000); // entrega o áudio em partes a cada segundo (necessário em alguns celulares)
@@ -123,6 +126,7 @@ export default function Novo() {
           return s + 1;
         });
       }, 1000);
+      setStreamAtivo(stream);
       setEtapa("gravando");
     } catch {
       setErro("Não consegui acessar o microfone. Permita o uso do microfone no navegador.");
@@ -354,9 +358,10 @@ export default function Novo() {
           {modo === "ditado" && <p className="muted">Exemplo de ditado: {EXEMPLOS[modelo]}</p>}
           {etapa === "pronto" ? (
             <button className="gravar" data-ajuda="gravar" onClick={iniciar}>{modo === "consulta" ? "Iniciar consulta" : "Iniciar gravação"}</button>
-          ) : (
+          ) : (<>
+            {!tele && <div className="orbe-gravando"><OrbeVoz stream={streamAtivo} tamanho={220} /></div>}
             <button className="gravar gravando" onClick={parar}>Parar ({Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, "0")})</button>
-          )}
+          </>)}
         </div>
       )}
 

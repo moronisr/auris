@@ -603,3 +603,8 @@ body:has(.lp) { overflow-x: clip; }
 .lp-ponto { animation: lp-pulsa 1.4s ease-in-out infinite; }
 @keyframes lp-pulsa { 50% { box-shadow: 0 0 0 7px rgba(228, 107, 92, 0); opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .lp-ponto { animation: none; } }
+
+/* Esfera da voz */
+.orbe-voz { display: block; }
+.lp-orbe { display: flex; justify-content: center; margin: 4px 0 10px; }
+.orbe-gravando { display: flex; justify-content: center; margin: 6px 0 8px; }
