@@ -84,10 +84,7 @@ export default function Login() {
   return (
     <div className="login-caixa">
       <div className="login-marca">
-        <span className="marca-icone" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round"><path d="M4 12h2l2-5 4 10 2-5h6" /></svg>
-        </span>
-        <span>Auris</span>
+        <img src="/auris-logo.svg" alt="Auris" className="marca-logo marca-logo-grande" />
       </div>
       <h1>{modo === "entrar" ? "Entrar" : "Criar conta"}</h1>
       <p className="login-desc">Registro clínico por voz</p>

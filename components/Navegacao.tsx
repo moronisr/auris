@@ -47,11 +47,8 @@ export default function Navegacao() {
     <>
       <header className="topo nao-imprimir">
         <div className="topo-inner">
-          <Link href="/" className="marca">
-            <span className="marca-icone" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round"><path d="M4 12h2l2-5 4 10 2-5h6" /></svg>
-            </span>
-            <span>Auris</span>
+          <Link href="/" className="marca" aria-label="Auris, início">
+            <img src="/auris-logo.svg" alt="Auris" className="marca-logo" />
           </Link>
           <div className="topo-direita">
             <BuscaAuris />

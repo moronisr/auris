@@ -330,9 +330,17 @@ body { background: var(--fundo); min-height: 100vh; font-feature-settings: norma
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 60% at 50% 40%, rgba(140, 180, 100, .20), rgba(0, 0, 0, 0) 72%),
-    linear-gradient(180deg, rgba(4, 7, 4, .72), rgba(4, 7, 4, .86)),
-    url(/fundo-auris.jpg) center / cover no-repeat;
+    radial-gradient(ellipse 60% 55% at 50% 45%, rgba(3, 10, 6, .55), rgba(3, 10, 6, 0) 75%),
+    linear-gradient(180deg, rgba(3, 8, 5, .18), rgba(3, 8, 5, .38)),
+    url(/fundo-verde-paisagem.jpg) center / cover no-repeat;
+}
+@media (orientation: portrait) {
+  body::before {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 45%, rgba(3, 10, 6, .55), rgba(3, 10, 6, 0) 75%),
+      linear-gradient(180deg, rgba(3, 8, 5, .18), rgba(3, 8, 5, .38)),
+      url(/fundo-verde-retrato.jpg) center / cover no-repeat;
+  }
 }
 ::selection { background: rgba(169, 196, 127, .35); }
 h1 { font-weight: 500; letter-spacing: -.6px; }
@@ -484,3 +492,7 @@ main.container:has(.inicio-auris) { max-width: 1080px; }
 .grade-horarios .opcao.ativa { background: rgba(169, 196, 127, .30); color: #fff; border-color: var(--destaque); }
 .busca-fechar:hover { background: rgba(255, 255, 255, .12); }
 .topo-links a:hover { background: rgba(255, 255, 255, .08); }
+
+/* Logo oficial */
+.marca-logo { display: block; height: 24px; width: auto; }
+.marca-logo-grande { height: 34px; }

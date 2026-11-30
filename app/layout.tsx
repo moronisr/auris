@@ -5,6 +5,7 @@ import RodapeLegal from "@/components/RodapeLegal";
 import AjudaGuia from "@/components/AjudaGuia";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.aurismed.com.br"),
   title: "Auris, registro clínico",
   description: "Registro clínico por voz com IA",
   manifest: "/manifest.webmanifest",
