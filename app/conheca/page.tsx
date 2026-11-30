@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PLANOS, DIAS_TESTE } from "@/lib/planos";
+import LpGravacao from "@/components/LpGravacao";
 
 export const metadata: Metadata = {
   title: "Auris, a ficha clínica escrita enquanto você atende",
@@ -57,17 +58,8 @@ export default function Conheca() {
           </div>
           <p className="lp-nota">Sem instalar nada. Funciona no computador e no celular.</p>
         </div>
-        <div className="lp-hero-visual" aria-hidden="true">
-          <div className="lp-mock">
-            <div className="lp-mock-topo"><span className="lp-ponto" /> Gravando consulta <span className="lp-tempo">08:42</span></div>
-            <div className="lp-onda">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ height: `${18 + ((i * 37) % 60)}%` }} />)}</div>
-            <div className="lp-mock-ficha">
-              <div className="lp-mock-linha"><b>Queixa principal</b><span>Cefaleia há 5 dias, pior ao fim do dia.</span></div>
-              <div className="lp-mock-linha"><b>Exame físico</b><span>PA 120x80 mmHg. Sem alterações neurológicas.</span></div>
-              <div className="lp-mock-linha"><b>Conduta</b><span>Analgésico, hidratação e retorno em 15 dias.</span></div>
-            </div>
-            <div className="lp-mock-pe"><span className="lp-ok">{I.check} Ficha pronta para revisar</span></div>
-          </div>
+        <div className="lp-hero-visual">
+          <LpGravacao />
         </div>
       </section>
 
