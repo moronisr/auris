@@ -47,7 +47,7 @@ export default function Navegacao() {
     return () => window.removeEventListener("keydown", tecla);
   }, [menu]);
   const unico = rota.split("/").filter(Boolean);
-  if (rota.startsWith("/login") || rota.startsWith("/nova-senha") || rota.startsWith("/t/") || rota.startsWith("/p/") || ["/privacidade", "/termos", "/ia"].includes(rota) || (unico.length === 1 && !RESERVADOS.has(unico[0]))) return null;
+  if (rota.startsWith("/login") || rota.startsWith("/nova-senha") || rota.startsWith("/t/") || rota.startsWith("/p/") || ["/privacidade", "/termos", "/ia", "/conheca"].includes(rota) || (unico.length === 1 && !RESERVADOS.has(unico[0]))) return null;
   const ativo = (href: string) => (href === "/" ? rota === "/" : rota.startsWith(href) || (href === "/presencial" && rota.startsWith("/novo")));
 
   return (

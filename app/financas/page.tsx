@@ -31,6 +31,14 @@ export default function Financas() {
 
   const recarregar = async () => setS(await buscarSituacao(true));
   useEffect(() => { recarregar(); }, []);
+  // Vindo da página de vendas: abre o plano escolhido já com o formulário do cartão.
+  const [planoPedido, setPlanoPedido] = useState(false);
+  useEffect(() => {
+    if (!s || planoPedido) return;
+    setPlanoPedido(true);
+    const p = new URLSearchParams(location.search).get("plano");
+    if (p && s.planos.some((x) => x.id === p && !x.oculto) && !(s.assinatura?.plano && s.acesso === "ativa")) { setEscolhido(p); setSalvarCartao(true); setModo("assinar"); }
+  }, [s, planoPedido]);
   useEffect(() => {
     if (!s || aba) return;
     const pedida = new URLSearchParams(location.search).get("aba");
@@ -77,6 +85,9 @@ export default function Financas() {
           <input type="checkbox" checked={salvarCartao} onChange={(e) => setSalvarCartao(e.target.checked)} />
           <span><b>Salvar este cartão para renovar automaticamente todo mês</b> (recomendado). Você não precisa lembrar de pagar e não corre o risco de ter o acesso interrompido.</span>
         </label>
+      )}
+      {modoForm === "assinar" && salvarCartao && testeAte && (
+        <div className="resumo-teste"><span>Hoje: <b>R$ 0,00</b></span><span>Primeira cobrança: <b>{reais(p.valor)} em {dataCurtaBR(testeAte)}</b></span></div>
       )}
       <p className="muted">
         {modoForm === "cartao" ? "O novo cartão passa a ser usado nas próximas cobranças."

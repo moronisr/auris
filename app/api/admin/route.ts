@@ -145,7 +145,7 @@ export async function POST(req: Request) {
     const ativa = !!b.ativa;
     const { data: atual } = await sb.from("auris_config").select("cobranca_desde").eq("id", 1).maybeSingle();
     await sb.from("auris_config").update({ cobranca_ativa: ativa, ...(ativa && !atual?.cobranca_desde ? { cobranca_desde: new Date().toISOString() } : {}) }).eq("id", 1);
-    return NextResponse.json({ ok: true, mensagem: ativa ? "Cobrança dos planos ligada. Os profissionais sem plano entram nos 10 dias de teste." : "Cobrança dos planos desligada. Todos usam o Auris liberado." });
+    return NextResponse.json({ ok: true, mensagem: ativa ? "Cobrança dos planos ligada. Os profissionais sem plano entram nos 7 dias de teste." : "Cobrança dos planos desligada. Todos usam o Auris liberado." });
   }
 
   if (b?.acao === "registrar_whatsapp") {

@@ -4,7 +4,7 @@ export const metadata = { title: "Termos de uso do Auris" };
 
 export default function Termos() {
   return (
-    <PaginaInfo titulo="Termos de uso" atualizado="23 de novembro de 2026">
+    <PaginaInfo titulo="Termos de uso" atualizado="30 de novembro de 2026">
       <p>Ao criar uma conta no Auris, o profissional concorda com estes termos.</p>
 
       <h2>1. O que é o Auris</h2>
@@ -75,7 +75,9 @@ export default function Termos() {
       <p><b>Consultas ilimitadas:</b> enquanto o plano estiver pago, o profissional pode registrar quantas consultas quiser no período contratado. A conta é pessoal e intransferível: cada profissional usa a sua, e o compartilhamento de uma mesma conta entre profissionais não é permitido.</p>
 
       <h3>7.2 Teste grátis</h3>
-      <p>Quem ainda não tem plano usa o Auris gratuitamente por 10 dias. Ao fim do teste, é preciso contratar um plano para continuar registrando e atendendo. Nada é cobrado durante o teste.</p>
+      <p>O profissional usa o Auris gratuitamente por 7 dias. Nada é cobrado durante o teste.</p>
+      <p>Se escolher um plano e cadastrar o cartão já no início do teste, a primeira cobrança é feita automaticamente no fim dos 7 dias, no valor do plano escolhido. A data e o valor dessa primeira cobrança são mostrados antes da confirmação. O profissional pode cancelar durante o teste, em Finanças, e nesse caso nada é cobrado.</p>
+      <p>Se não cadastrar o cartão, ao fim do teste precisa contratar um plano para continuar registrando e atendendo.</p>
 
       <h3>7.3 Forma de pagamento</h3>
       <ul>
@@ -93,7 +95,7 @@ export default function Termos() {
       <p>Se uma cobrança for recusada, o profissional continua usando o Auris normalmente por 7 dias para resolver, trocando o cartão ou pagando de novo. Depois desse prazo, fica sem registrar e atender até regularizar, mas mantém acesso às fichas e consultas já feitas e à exportação do prontuário.</p>
 
       <h3>7.6 Direito de arrependimento</h3>
-      <p>Na primeira contratação paga, o profissional pode desistir em até 7 dias corridos, contados da primeira cobrança, e recebe o valor integral de volta, no mesmo cartão. Para isso, basta cancelar em Finanças e escrever para <a href="mailto:contato@aurismed.com.br">contato@aurismed.com.br</a> pedindo a devolução. O teste grátis de 10 dias não substitui nem reduz esse direito.</p>
+      <p>Na primeira contratação paga, o profissional pode desistir em até 7 dias corridos, contados da primeira cobrança, e recebe o valor integral de volta, no mesmo cartão. Para isso, basta cancelar em Finanças e escrever para <a href="mailto:contato@aurismed.com.br">contato@aurismed.com.br</a> pedindo a devolução. O teste grátis de 7 dias não substitui nem reduz esse direito.</p>
 
       <h3>7.7 Cancelamento</h3>
       <p>O profissional pode cancelar o plano quando quiser, em Finanças. As cobranças seguintes deixam de ser feitas, e o acesso continua até o fim do período já pago. Fora do prazo de arrependimento, não há devolução proporcional dos dias restantes do mês.</p>

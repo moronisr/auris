@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { PROFISSOES, ESPECIALIDADES_MEDICAS } from "@/lib/modelos";
+import { planoPorId, DIAS_TESTE } from "@/lib/planos";
 import ConfirmarEmail, { linkConfirmacao } from "@/components/ConfirmarEmail";
 
 function traduzir(msg: string): string {
@@ -19,7 +20,17 @@ export default function Login() {
   const router = useRouter();
   const [modo, setModo] = useState<"entrar" | "cadastrar">("entrar");
   // Link de convite (aurismed.com.br/login?criar=1) abre direto na aba "Criar conta".
-  useEffect(() => { if (new URLSearchParams(window.location.search).has("criar")) setModo("cadastrar"); }, []);
+  // Vindo da página de vendas (/conheca), o plano escolhido fica guardado e abre em Finanças depois do cadastro.
+  const [planoEscolhido, setPlanoEscolhido] = useState<string | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.has("criar")) setModo("cadastrar");
+    const p = q.get("plano");
+    try {
+      if (p && planoPorId(p) && !planoPorId(p)?.oculto) { sessionStorage.setItem("auris_plano", p); setPlanoEscolhido(p); }
+      else setPlanoEscolhido(sessionStorage.getItem("auris_plano"));
+    } catch {}
+  }, []);
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [nome, setNome] = useState("");
@@ -30,7 +41,12 @@ export default function Login() {
   const [carregando, setCarregando] = useState(false);
   // Confirmação do e-mail: depois do cadastro, ou ao tentar entrar sem ter confirmado.
   const [confirmar, setConfirmar] = useState<null | { email: string; senha?: string; recemEnviado: boolean }>(null);
-  const entrarNoSistema = () => { router.push("/"); router.refresh(); };
+  const entrarNoSistema = () => {
+    let p: string | null = null;
+    try { p = sessionStorage.getItem("auris_plano"); sessionStorage.removeItem("auris_plano"); } catch {}
+    router.push(p ? `/financas?aba=plano&plano=${encodeURIComponent(p)}` : "/");
+    router.refresh();
+  };
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -88,6 +104,9 @@ export default function Login() {
       </div>
       <h1>{modo === "entrar" ? "Entrar" : "Criar conta"}</h1>
       <p className="login-desc">Registro clínico por voz</p>
+      {modo === "cadastrar" && planoEscolhido && planoPorId(planoEscolhido) && (
+        <div className="ok" style={{ marginBottom: 12 }}>Plano {planoPorId(planoEscolhido)!.nome}: {DIAS_TESTE} dias grátis. Crie sua conta para começar.</div>
+      )}
       {confirmar ? (
         <ConfirmarEmail email={confirmar.email} senha={confirmar.senha} recemEnviado={confirmar.recemEnviado}
           onConfirmado={entrarNoSistema}

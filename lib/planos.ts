@@ -23,5 +23,5 @@ export const PLANOS: Plano[] = [
 ];
 
 export const planoPorId = (id?: string | null) => PLANOS.find((p) => p.id === id) || null;
-export const DIAS_TESTE = 10;
+export const DIAS_TESTE = 7;
 export const DIAS_TOLERANCIA = 7;
