@@ -31,6 +31,13 @@ export default function Navegacao() {
   const router = useRouter();
   const [dono, setDono] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [rolado, setRolado] = useState(false);
+  useEffect(() => {
+    const ver = () => setRolado(window.scrollY > 6);
+    ver();
+    window.addEventListener("scroll", ver, { passive: true });
+    return () => window.removeEventListener("scroll", ver);
+  }, []);
   useEffect(() => { buscarSituacao().then((x) => setDono(!!x?.admin)).catch(() => {}); }, []);
   useEffect(() => { setMenu(false); }, [rota]);
   useEffect(() => {
@@ -45,7 +52,7 @@ export default function Navegacao() {
 
   return (
     <>
-      <header className="topo nao-imprimir">
+      <header className={`topo nao-imprimir${rolado ? " rolado" : ""}`}>
         <div className="topo-inner">
           <Link href="/" className="marca" aria-label="Auris, início">
             <img src="/auris-logo.svg" alt="Auris" className="marca-logo" />
