@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SeloPlano from "@/components/SeloPlano";
 import Link from "next/link";
 import { AjudaLink } from "@/components/AjudaInicio";
 import CartaoAsaas, { type CartaoForm } from "@/components/CartaoAsaas";
@@ -177,8 +178,8 @@ export default function Financas() {
           <p className="muted">Consultas ilimitadas em todos os planos. Pagamento no cartão de crédito.</p>
           <div className="planos">
             {s.planos.map((p) => (
-              <button type="button" key={p.id} className={escolhido === p.id ? "plano ativo" : "plano"} aria-pressed={escolhido === p.id} onClick={() => { setEscolhido(p.id); setModo("assinar"); setMsg(null); }}>
-                {p.destaque && <span className="plano-tag">Recomendado</span>}
+              <button type="button" key={p.id} className={`plano${escolhido === p.id ? " ativo" : ""}${p.destaque ? " plano-destaque" : ""}`} aria-pressed={escolhido === p.id} onClick={() => { setEscolhido(p.id); setModo("assinar"); setMsg(null); }}>
+                {p.destaque && <SeloPlano className="selo-plano-fin" />}
                 <b>{p.nome}</b>
                 <span className="plano-valor">{reais(p.valor)}<small> por mês</small></span>
                 <span className="muted">{p.resumo}</span>

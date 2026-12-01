@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PLANOS, DIAS_TESTE } from "@/lib/planos";
 import LpGravacao from "@/components/LpGravacao";
 import BarraTeste from "@/components/BarraTeste";
+import SeloPlano from "@/components/SeloPlano";
 import { ESPECIALIDADES_MEDICAS } from "@/lib/modelos";
 
 export const metadata: Metadata = {
@@ -157,7 +158,7 @@ export default function Conheca() {
         <div className="lp-planos">
           {planos.map((p) => (
             <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
-              {p.destaque && <span className="lp-plano-tag">Recomendado</span>}
+              {p.destaque && <SeloPlano className="selo-plano-lp" />}
               <b className="lp-plano-nome">{p.nome}</b>
               <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
               <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>

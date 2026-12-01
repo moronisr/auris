@@ -675,3 +675,9 @@ body:has(.lp) { overflow-x: clip; }
 .lp-fluxo-passo b { display: block; font-size: 15px; }
 .lp-fluxo-passo p { margin: 2px 0 0; font-size: 13px; color: var(--suave); }
 @media (max-width: 860px) { .lp-fluxo { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Selo do plano recomendado (Max) */
+.selo-plano { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .2px; color: #06140B; background: linear-gradient(135deg, #B8F0C9 0%, #6FD08F 55%, #4BB37A 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25) inset, 0 6px 18px rgba(111, 208, 143, .35); white-space: nowrap; }
+.selo-plano-lp { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); }
+.selo-plano-fin { position: absolute; top: -12px; right: 14px; font-size: 11px; padding: 4px 10px 4px 8px; }
+.plano-destaque { border-color: rgba(111, 208, 143, .55); box-shadow: 0 0 0 1px rgba(111, 208, 143, .25), 0 14px 34px rgba(0, 0, 0, .25); margin-top: 6px; }
