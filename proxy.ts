@@ -35,6 +35,11 @@ export async function proxy(req: NextRequest) {
   if (!user && !publica && !req.nextUrl.pathname.startsWith("/api")) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
+  // Entrou pelo Google ou Apple e ainda não informou profissão e conselho: completa o cadastro antes de usar o sistema.
+  const provedor = String(user?.app_metadata?.provider || "");
+  if (user && (provedor === "google" || provedor === "apple") && !user.user_metadata?.profissao && !publica && !req.nextUrl.pathname.startsWith("/api")) {
+    return NextResponse.redirect(new URL("/login?completar=1", req.url));
+  }
   return res;
 }
 
