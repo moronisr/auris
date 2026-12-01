@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PLANOS, DIAS_TESTE } from "@/lib/planos";
 import LpGravacao from "@/components/LpGravacao";
+import { ESPECIALIDADES_MEDICAS } from "@/lib/modelos";
 
 export const metadata: Metadata = {
   title: "Auris, a ficha clínica escrita enquanto você atende",
@@ -31,6 +32,25 @@ const I = {
   check: <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>,
 };
 
+
+const ia = (d: React.ReactNode) => (
+  <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+);
+const AREAS: [React.ReactNode, string][] = [
+  [ia(<><path d="M6 3v6a4 4 0 0 0 8 0V3" /><path d="M10 13v3a4 4 0 0 0 8 0v-2" /><circle cx="18" cy="12" r="2" /></>), "Medicina"],
+  [ia(<path d="M7 3c-2 0-3 2-3 4 0 3 1 5 2 8 .6 2 1 6 2.5 6s1.5-4 2.5-6c.5-1 1.5-1 2 0 1 2 1 6 2.5 6S18 17 18.6 15c1-3 2-5 2-8 0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z" />), "Odontologia"],
+  [ia(<><path d="M9 4a4 4 0 0 0-4 4c-1.5.5-2 2-2 3.5S4 14 5 14.5V16a3 3 0 0 0 3 3h1V4z" /><path d="M15 4a4 4 0 0 1 4 4c1.5.5 2 2 2 3.5S20 14 19 14.5V16a3 3 0 0 1-3 3h-1V4z" /><path d="M12 4v16" /></>), "Psicologia"],
+  [ia(<><path d="M12 7c-3-3-8-1-8 4 0 5 4 9 8 9s8-4 8-9c0-5-5-7-8-4z" /><path d="M12 7c0-2 1-4 3-4" /></>), "Nutrição"],
+  [ia(<><circle cx="12" cy="4" r="2" /><path d="M12 6v7M8 9l4 1 4-1M12 13l-3 7M12 13l3 7" /></>), "Fisioterapia"],
+  [ia(<><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" /></>), "Fono\u00ADaudiologia"],
+  [ia(<><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" /><path d="M12 10v5M9.5 12.5h5" /></>), "Enfermagem"],
+  [ia(<><circle cx="12" cy="12" r="8" /><path d="M8 12h8M12 8v8" /></>), "E outras áreas"],
+];
+
+const VARIANTE_AREAS: "A" | "B" = "B";
+// Todas as especialidades médicas e profissões do cadastro do Auris (sem "outra" e "generalista").
+const ESPEC_LP = ESPECIALIDADES_MEDICAS.filter((e) => e !== "Outra" && !e.startsWith("Sem especialidade"));
+const PROF_LP = ["Medicina", "Psicologia", "Psicanálise", "Psicopedagogia", "Odontologia", "Fisioterapia", "Nutrição", "Fonoaudiologia", "Enfermagem", "Técnico(a) de enfermagem", "Terapia ocupacional", "Farmácia", "Biomedicina", "Educação física", "Optometria", "Podologia", "Quiropraxia", "Acupuntura", "Terapias holísticas", "Serviço social"];
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
 const linkTeste = (plano: string) => `/login?criar=1&plano=${plano}`;
 
@@ -112,9 +132,35 @@ export default function Conheca() {
             </div>
           ))}
         </div>
-        <div className="lp-areas">
-          {["Medicina, todas as especialidades", "Odontologia", "Psicologia", "Nutrição", "Fisioterapia", "Fonoaudiologia", "Enfermagem"].map((a) => <span key={a}>{a}</span>)}
+        {VARIANTE_AREAS === "A" ? (<>
+        <div className="lp-numeros">
+          <div className="lp-numero"><b>55</b><span>especialidades médicas</span></div>
+          <div className="lp-numero"><b>20</b><span>profissões da saúde</span></div>
+          <div className="lp-numero"><b>+75</b><span>áreas com ficha própria</span></div>
         </div>
+        <div className="lp-areas-icones">
+          {AREAS.map(([icone, nome]) => (
+            <div key={nome} className="lp-area"><span className="lp-area-icone">{icone}</span><span>{nome}</span></div>
+          ))}
+        </div>
+        </>) : (
+        <div className="lp-faixa-areas">
+          <div className="lp-faixa-total">
+            <b>+75</b>
+            <span>áreas da saúde, cada uma com a sua ficha</span>
+            <small>55 especialidades médicas e 20 profissões</small>
+          </div>
+          <div className="lp-faixa-trilhos">
+            {[ESPEC_LP, PROF_LP].map((lista, n) => (
+              <div key={n} className={`lp-trilho${n ? " lp-trilho-volta" : ""}`}>
+                <div className="lp-trilho-conteudo" style={{ animationDuration: `${Math.round(lista.length * 4)}s` }}>
+                  {[...lista, ...lista].map((x, i) => <span key={i}>{x}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        )}
       </section>
 
       {/* 5. Segurança */}
