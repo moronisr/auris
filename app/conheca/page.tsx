@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PLANOS, DIAS_TESTE } from "@/lib/planos";
 import LpGravacao from "@/components/LpGravacao";
+import BarraTeste from "@/components/BarraTeste";
 import { ESPECIALIDADES_MEDICAS } from "@/lib/modelos";
 
 export const metadata: Metadata = {
@@ -47,6 +48,20 @@ const AREAS: [React.ReactNode, string][] = [
   [ia(<><circle cx="12" cy="12" r="8" /><path d="M8 12h8M12 8v8" /></>), "E outras áreas"],
 ];
 
+const NIVEL: Record<string, number> = { essencial: 1, profissional: 2, completo: 3 };
+const IDEAL: Record<string, string> = { essencial: "Para o consultório presencial", profissional: "Presencial e teleconsulta", completo: "Todos os recursos do Auris" };
+const RECURSOS_LP: [string, number][] = [
+  ["Consultas ilimitadas", 1],
+  ["Ficha preenchida por voz, com revisão", 1],
+  ["Prontuário, PDF do dia e exportação", 1],
+  ["Receita com assinatura gov.br", 1],
+  ["Teleconsulta com sala própria", 2],
+  ["Agenda online com página de agendamento", 2],
+  ["Pagamento do paciente antes da consulta", 2],
+  ["Assinatura digital da ficha (ICP-Brasil)", 3],
+  ["Lembretes automáticos por WhatsApp", 3],
+  ["Atendimento prioritário", 3],
+];
 const VARIANTE_AREAS: "A" | "B" = "B";
 // Todas as especialidades médicas e profissões do cadastro do Auris (sem "outra" e "generalista").
 const ESPEC_LP = ESPECIALIDADES_MEDICAS.filter((e) => e !== "Outra" && !e.startsWith("Sem especialidade"));
@@ -62,7 +77,7 @@ export default function Conheca() {
         <a href="/conheca" aria-label="Auris"><img src="/auris-logo.svg" alt="Auris" className="marca-logo" /></a>
         <nav className="lp-topo-acoes">
           <a href="/login" className="lp-entrar">Entrar</a>
-          <a href="#planos" className="btn lp-btn-pequeno">Testar grátis</a>
+          <a href="#planos" className="btn lp-btn-pequeno">Testar 7 dias grátis</a>
         </nav>
       </header>
 
@@ -83,7 +98,33 @@ export default function Conheca() {
         </div>
       </section>
 
-      {/* 2. Como funciona */}
+      {/* 2. Planos (logo depois da abertura) */}
+      <section id="planos" className="lp-secao">
+        <h2 className="lp-titulo">Escolha seu plano e teste {DIAS_TESTE} dias grátis</h2>
+        <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
+        <div className="lp-planos">
+          {planos.map((p) => (
+            <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
+              {p.destaque && <span className="lp-plano-tag">Mais escolhido</span>}
+              <b className="lp-plano-nome">{p.nome}</b>
+              <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
+              <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>
+              <span className="lp-plano-dia">menos de {(Math.ceil((p.valor / 30) * 10) / 10).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 })} por dia</span>
+              <a href={linkTeste(p.id)} className={`btn lp-btn${p.destaque ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
+              <ul className="lp-plano-lista">
+                {RECURSOS_LP.map(([nome, nivel]) => {
+                  const tem = NIVEL[p.id] >= nivel;
+                  return <li key={nome} className={tem ? "" : "lp-falta"}>{tem ? I.check : <span className="lp-traco" aria-hidden="true" />}<span>{nome}</span>{!tem && <span className="sr-only"> (não incluso)</span>}</li>;
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="lp-clinica lp-centro">Clínica com 6 ou mais profissionais? <a href="mailto:contato@aurismed.com.br?subject=Auris%20para%20cl%C3%ADnica">Fale com a gente</a> sobre o plano para clínicas.</p>
+        <p className="lp-nota lp-centro">Você cadastra o cartão no início. A primeira cobrança acontece só no fim dos {DIAS_TESTE} dias, com data e valor mostrados antes.</p>
+      </section>
+
+      {/* 3. Como funciona */}
       <section id="como-funciona" className="lp-secao">
         <h2 className="lp-titulo">Como funciona</h2>
         <div className="lp-passos">
@@ -181,25 +222,6 @@ export default function Conheca() {
         </div>
       </section>
 
-      {/* 6. Planos */}
-      <section id="planos" className="lp-secao">
-        <h2 className="lp-titulo">Escolha seu plano e teste {DIAS_TESTE} dias grátis</h2>
-        <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
-        <div className="lp-planos">
-          {planos.map((p) => (
-            <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
-              {p.destaque && <span className="lp-plano-tag">Mais escolhido</span>}
-              <b className="lp-plano-nome">{p.nome}</b>
-              <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>
-              <p className="lp-plano-resumo">{p.resumo}</p>
-              <ul>{p.recursos.map((r) => <li key={r}>{I.check}<span>{r}</span></li>)}</ul>
-              <a href={linkTeste(p.id)} className={`btn lp-btn${p.destaque ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
-            </div>
-          ))}
-        </div>
-        <p className="lp-nota lp-centro">Você cadastra o cartão no início. A primeira cobrança acontece só no fim dos {DIAS_TESTE} dias, com data e valor mostrados antes.</p>
-      </section>
-
       {/* 7. Perguntas */}
       <section className="lp-secao lp-faq">
         <h2 className="lp-titulo">Perguntas frequentes</h2>
@@ -225,6 +247,7 @@ export default function Conheca() {
         <p className="lp-nota">Dúvidas? <a href="mailto:contato@aurismed.com.br">contato@aurismed.com.br</a></p>
       </section>
 
+      <BarraTeste />
       <p className="lp-letra-miuda">Teste grátis de {DIAS_TESTE} dias para novos cadastros. O cancelamento pode ser feito em Finanças a qualquer momento, sem custo durante o teste. Condições completas nos <a href="/termos">Termos de uso</a>.</p>
     </div>
   );

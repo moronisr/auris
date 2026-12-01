@@ -633,3 +633,38 @@ body:has(.lp) { overflow-x: clip; }
 @keyframes lp-desliza { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .lp-trilho-conteudo { animation: none; } }
 @media (max-width: 860px) { .lp-faixa-areas { grid-template-columns: 1fr; text-align: center; padding: 20px 14px; } .lp-faixa-total b { font-size: 52px; } }
+
+.lp-mock-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.lp-extra { display: flex; align-items: center; gap: 7px; font-size: 12px; line-height: 1.25; color: var(--tinta); animation: lp-surge .6s ease both; }
+.lp-extra-icone { flex: none; display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 8px; background: rgba(111, 208, 143, .12); color: var(--lp-verde); }
+@media (max-width: 480px) { .lp-extra { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .lp-extra { animation: none; } }
+
+.lp-plano-ideal { font-size: 13px; color: var(--lp-verde); font-weight: 600; margin-bottom: 6px; }
+.lp-plano-dia { font-size: 12.5px; color: var(--suave); margin: -2px 0 14px; }
+.lp-plano .lp-btn { width: 100%; margin-bottom: 18px; }
+.lp-plano-lista { list-style: none; padding: 18px 0 0 !important; margin: 0 !important; border-top: 1px solid rgba(255, 255, 255, .08); display: grid; gap: 10px; }
+.lp-plano-lista li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; }
+.lp-plano-lista li.lp-falta { color: rgba(179, 198, 162, .45); }
+.lp-traco { flex: none; width: 10px; height: 1.5px; margin: 9px 3px 0; background: rgba(179, 198, 162, .35); border-radius: 2px; }
+.lp-plano-destaque { transform: translateY(-10px); background: rgba(14, 34, 21, .65); }
+.lp-clinica { font-size: 14px; color: var(--suave); margin-top: 22px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) { .lp-plano-destaque { transform: none; order: -1; } }
+
+/* Barra fixa no celular: Testar 7 dias grátis sempre à vista */
+.lp-barra-fixa { display: none; }
+@media (max-width: 860px) {
+  .lp-barra-fixa { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; transition: transform .25s ease, opacity .25s ease; }
+  .lp-barra-fixa a { width: 100%; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+  .lp-barra-fixa.escondida { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .lp { padding-bottom: 76px; }
+}
+.lp-hero { padding-bottom: 40px; }
+@media (max-width: 860px) {
+  .lp-topo .lp-btn-pequeno { display: none; }
+  .lp-secao { padding: 28px 0; }
+  .lp-passos .lp-cartao { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; padding: 16px; }
+  .lp-passos .lp-cartao .lp-icone { grid-row: span 2; }
+  .lp-passos .lp-cartao b { margin: 2px 0 4px; }
+}
