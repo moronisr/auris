@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/admin";
+import { supabaseAdmin, ehAdmin } from "@/lib/admin";
 import { planoPorId } from "@/lib/planos";
 import QRCode from "qrcode";
 import { asaas, asaasConfigurado, bandeiraCurta, diaBR, ErroAsaas, statusCobranca } from "@/lib/asaas";
@@ -13,6 +13,8 @@ export const cobrancaConfigurada = () => asaasConfigurado();
 export type Acesso = "liberado" | "teste" | "ativa" | "aviso" | "bloqueado";
 
 export async function acessoDe(uid: string): Promise<Acesso> {
+  // Conta de dono (administrador do Auris): uso livre e permanente, nunca cobrado nem bloqueado.
+  if (ehAdmin(uid)) return "liberado";
   const { data } = await supabaseAdmin().rpc("auris_acesso", { uid });
   return (data as Acesso) || "liberado";
 }

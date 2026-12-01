@@ -67,7 +67,7 @@ export default function Financas() {
   const upgrades = planoAtual ? s.planos.filter((p) => !p.oculto && p.valor > planoAtual.valor) : [];
   const testeAte = s.cobrancaAtiva && s.fimTeste && new Date(s.fimTeste) > new Date() ? s.fimTeste : null;
 
-  const selo = s.acesso === "bloqueado" ? ["Inativa", "selo-alerta"] : s.acesso === "aviso" ? ["Pagamento pendente", "selo-alerta"] : s.acesso === "teste" ? ["Teste grátis", "selo-ok"] : s.acesso === "liberado" && !a?.plano ? ["Fase de testes", "selo-ok"] : ["Ativa", "selo-ok"];
+  const selo = s.admin ? ["Administrador", "selo-ok"] : s.acesso === "bloqueado" ? ["Inativa", "selo-alerta"] : s.acesso === "aviso" ? ["Pagamento pendente", "selo-alerta"] : s.acesso === "teste" ? ["Teste grátis", "selo-ok"] : s.acesso === "liberado" && !a?.plano ? ["Fase de testes", "selo-ok"] : ["Ativa", "selo-ok"];
 
   const formCartao = (modoForm: "assinar" | "cartao", p: { id: string; nome: string; valor: number }) => (
     <div style={{ marginTop: 14 }}>
@@ -136,6 +136,7 @@ export default function Financas() {
         ) : (
           <p className="muted" style={{ marginBottom: 0 }}>{s.acesso === "teste" ? `Você está no teste grátis com todos os recursos do plano Max até ${dataCurtaBR(s.fimTeste)}. Escolha um plano para continuar sem interrupção.` : s.acesso === "liberado" ? "Fase de testes do Auris: uso liberado com todos os recursos do plano Max, sem cobrança." : "Escolha um plano para usar o Auris."}</p>
         )}
+        {s.admin && <div className="ok" style={{ marginTop: 10 }}>Conta de administrador do Auris: uso livre e permanente, com todos os recursos, sem cobrança.</div>}
         {a?.cortesia_ate && new Date(a.cortesia_ate) > new Date() && <div className="ok" style={{ marginTop: 10 }}>Você tem acesso de cortesia ao Auris até {dataCurtaBR(a.cortesia_ate)}, sem cobrança.</div>}
         {s.acesso === "aviso" && <div className="erro" style={{ marginTop: 10 }}>{a?.falha_motivo === "chargeback"
           ? "Uma cobrança do seu plano foi contestada no cartão e o valor voltou para você. Pague de novo ou atualize o cartão abaixo para não interromper o uso. Se não reconhece a contestação, fale com o seu banco."
