@@ -156,12 +156,12 @@ export default function Conheca() {
         <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
         <div className="lp-planos">
           {planos.map((p) => (
-            <div key={p.id} className={`lp-plano${p.id === "completo" ? " lp-plano-destaque" : ""}`}>
-              {p.id === "completo" && <span className="lp-plano-tag">Recomendado</span>}
+            <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
+              {p.destaque && <span className="lp-plano-tag">Recomendado</span>}
               <b className="lp-plano-nome">{p.nome}</b>
               <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
               <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>
-              <a href={linkTeste(p.id)} className={`btn lp-btn${p.id === "completo" ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
+              <a href={linkTeste(p.id)} className={`btn lp-btn${p.destaque ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
               <ul className="lp-plano-lista">
                 {RECURSOS_LP.map(([nome, nivel]) => {
                   const tem = NIVEL[p.id] >= nivel;

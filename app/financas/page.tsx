@@ -178,7 +178,7 @@ export default function Financas() {
           <div className="planos">
             {s.planos.map((p) => (
               <button type="button" key={p.id} className={escolhido === p.id ? "plano ativo" : "plano"} aria-pressed={escolhido === p.id} onClick={() => { setEscolhido(p.id); setModo("assinar"); setMsg(null); }}>
-                {p.destaque && <span className="plano-tag">Mais escolhido</span>}
+                {p.destaque && <span className="plano-tag">Recomendado</span>}
                 <b>{p.nome}</b>
                 <span className="plano-valor">{reais(p.valor)}<small> por mês</small></span>
                 <span className="muted">{p.resumo}</span>

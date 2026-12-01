@@ -8,12 +8,12 @@ export const PLANOS: Plano[] = [
     recursos: ["Consultas ilimitadas", "Ficha preenchida por voz, com revisão", "Prontuário, PDF do dia e exportação", "Receita com assinatura gov.br"],
   },
   {
-    id: "profissional", nome: "Pro", valor: 249, destaque: true,
+    id: "profissional", nome: "Pro", valor: 249,
     resumo: "Tudo do Essencial, mais teleconsulta e agenda online.",
     recursos: ["Tudo do Essencial", "Teleconsulta com sala própria", "Agenda online com página de agendamento", "Pagamento do paciente com confirmação automática"],
   },
   {
-    id: "completo", nome: "Max", valor: 329,
+    id: "completo", nome: "Max", valor: 329, destaque: true,
     resumo: "Todos os recursos do Auris.",
     recursos: ["Tudo do Pro", "Assinatura digital da ficha (ICP-Brasil)", "Lembretes automáticos por WhatsApp", "Atendimento prioritário"],
   },
