@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { acessoDe } from "@/lib/assinatura";
+import { acessoDe, semUso } from "@/lib/assinatura";
 import { supabaseAdmin } from "@/lib/admin";
 import { horariosLivres, limparAgenda, limparExcecoes, ocupaHorario } from "@/lib/agenda";
 
@@ -14,7 +14,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
     .select("id, nome, especialidade, conselho, apresentacao, valor_consulta, duracao_consulta, antecedencia_horas, agenda, agenda_excecoes, agenda_ativa, mp_conectado, cancelamento_horas, cancelamento_obs")
     .ilike("slug", slug).maybeSingle();
   if (!p) return NextResponse.json({ erro: "Página não encontrada." }, { status: 404 });
-  const bloqueado = (await acessoDe(p.id)) === "bloqueado";
+  const bloqueado = semUso(await acessoDe(p.id));
   const aceitando = !bloqueado && p.agenda_ativa && p.mp_conectado && Number(p.valor_consulta) > 0;
   let horarios: string[] = [];
   // Pré-visualização do próprio médico: mostra os horários mesmo com a agenda fechada (sem permitir agendar).

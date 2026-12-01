@@ -156,6 +156,13 @@ export default function Teleconsultas() {
           <a className="btn" href="/financas">Ativar plano</a>
         </div>
       )}
+      {acessoAss?.acesso === "sem_plano" && (
+        <div className="card bloqueio">
+          <h2 style={{ marginTop: 0 }}>Comece seus 7 dias grátis</h2>
+          <p className="muted">Escolha um plano e cadastre a forma de pagamento. Nada é cobrado durante o teste.</p>
+          <a className="btn" href="/financas?aba=plano">Escolher plano</a>
+        </div>
+      )}
 
 
       {prof && !prof.mp_conectado && (!prof.pix_chave || !prof.cartao_link) && (
@@ -164,7 +171,7 @@ export default function Teleconsultas() {
 
       {whats && <p className="muted" style={{ marginTop: -6 }}>WhatsApp automático ligado: convite ao agendar e lembretes um dia antes e uma hora antes.</p>}
 
-      {acessoAss?.acesso !== "bloqueado" && (
+      {acessoAss?.acesso !== "bloqueado" && acessoAss?.acesso !== "sem_plano" && (
       <form className="card" id="agendar" onSubmit={criar} style={{ scrollMarginTop: 20 }}>
         <h2 style={{ marginTop: 0 }}>Agendar teleconsulta</h2>
         <div className="grid">

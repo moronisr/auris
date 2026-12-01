@@ -44,7 +44,7 @@ export default function Financas() {
     if (!s || aba) return;
     const pedida = new URLSearchParams(location.search).get("aba");
     // Com pagamento do plano pendente ou bloqueado, abre direto no plano para resolver.
-    setAba(pedida === "plano" || pedida === "recebimentos" ? pedida : s.acesso === "aviso" || s.acesso === "bloqueado" ? "plano" : "recebimentos");
+    setAba(pedida === "plano" || pedida === "recebimentos" ? pedida : s.acesso === "aviso" || s.acesso === "bloqueado" || s.acesso === "sem_plano" ? "plano" : "recebimentos");
   }, [s, aba]);
 
   async function enviar(corpo: Record<string, unknown>): Promise<string | null> {
@@ -68,7 +68,7 @@ export default function Financas() {
   const upgrades = planoAtual ? s.planos.filter((p) => !p.oculto && p.valor > planoAtual.valor) : [];
   const testeAte = s.cobrancaAtiva && s.fimTeste && new Date(s.fimTeste) > new Date() ? s.fimTeste : null;
 
-  const selo = s.admin ? ["Administrador", "selo-ok"] : s.acesso === "bloqueado" ? ["Inativa", "selo-alerta"] : s.acesso === "aviso" ? ["Pagamento pendente", "selo-alerta"] : s.acesso === "teste" ? ["Teste grátis", "selo-ok"] : s.acesso === "liberado" && !a?.plano ? ["Fase de testes", "selo-ok"] : ["Ativa", "selo-ok"];
+  const selo = s.admin ? ["Administrador", "selo-ok"] : s.acesso === "bloqueado" ? ["Inativa", "selo-alerta"] : s.acesso === "sem_plano" ? ["Escolha um plano", "selo-alerta"] : s.acesso === "aviso" ? ["Pagamento pendente", "selo-alerta"] : s.acesso === "teste" ? ["Teste grátis", "selo-ok"] : s.acesso === "liberado" && !a?.plano ? ["Fase de testes", "selo-ok"] : ["Ativa", "selo-ok"];
 
   const formCartao = (modoForm: "assinar" | "cartao", p: { id: string; nome: string; valor: number }) => (
     <div style={{ marginTop: 14 }}>
@@ -142,6 +142,7 @@ export default function Financas() {
         {s.acesso === "aviso" && <div className="erro" style={{ marginTop: 10 }}>{a?.falha_motivo === "chargeback"
           ? "Uma cobrança do seu plano foi contestada no cartão e o valor voltou para você. Pague de novo ou atualize o cartão abaixo para não interromper o uso. Se não reconhece a contestação, fale com o seu banco."
           : "O último pagamento não foi aprovado. Atualize o cartão abaixo para não interromper o uso."}</div>}
+        {s.acesso === "sem_plano" && <div className="ok" style={{ marginTop: 10 }}>Escolha um plano e cadastre a forma de pagamento para liberar seus 7 dias grátis. Nada é cobrado durante o teste.</div>}
         {s.acesso === "bloqueado" && <div className="erro" style={{ marginTop: 10 }}>Assinatura inativa. Suas fichas e consultas continuam disponíveis para consulta e exportação. Ative um plano para voltar a registrar e atender.</div>}
         {a?.plano && !recorrente && a.pago_ate && <div className="aviso" style={{ marginTop: 10, marginBottom: 0 }}>Seu plano vence em {dataCurtaBR(a.pago_ate)}. Salve um cartão para renovar automaticamente e não ter o acesso interrompido.
           <div style={{ marginTop: 8 }}><button type="button" onClick={() => { setEscolhido(a.plano!); setSalvarCartao(true); setModo("assinar"); }}>Ativar renovação automática</button></div></div>}

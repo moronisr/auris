@@ -281,7 +281,7 @@ export default function Novo() {
     );
   };
 
-  if (acessoAss?.acesso === "bloqueado") return (
+  if (acessoAss?.acesso === "bloqueado" || acessoAss?.acesso === "sem_plano") return (
     <>
       <div className="row">
         <h1>{tele ? "Ficha da teleconsulta" : "Novo registro"}</h1>
@@ -292,6 +292,13 @@ export default function Novo() {
           <h2 style={{ marginTop: 0 }}>Assinatura inativa</h2>
           <p className="muted">Você continua podendo consultar e exportar suas fichas e consultas. Para registrar novas fichas, ative um plano.</p>
           <a className="btn" href="/financas">Ativar plano</a>
+        </div>
+      )}
+      {acessoAss?.acesso === "sem_plano" && (
+        <div className="card bloqueio">
+          <h2 style={{ marginTop: 0 }}>Comece seus 7 dias grátis</h2>
+          <p className="muted">Escolha um plano e cadastre a forma de pagamento. Nada é cobrado durante o teste.</p>
+          <a className="btn" href="/financas?aba=plano">Escolher plano</a>
         </div>
       )}
     </>

@@ -10,7 +10,9 @@ import { asaas, asaasConfigurado, bandeiraCurta, diaBR, ErroAsaas, statusCobranc
  */
 export const cobrancaConfigurada = () => asaasConfigurado();
 
-export type Acesso = "liberado" | "teste" | "ativa" | "aviso" | "bloqueado";
+export type Acesso = "liberado" | "teste" | "ativa" | "aviso" | "bloqueado" | "sem_plano";
+/** Sem uso para fichas e teleconsultas novas: assinatura inativa ou ainda sem plano escolhido. */
+export const semUso = (a: Acesso | string | undefined | null) => a === "bloqueado" || a === "sem_plano";
 
 export async function acessoDe(uid: string): Promise<Acesso> {
   // Conta de dono (administrador do Auris): uso livre e permanente, nunca cobrado nem bloqueado.
