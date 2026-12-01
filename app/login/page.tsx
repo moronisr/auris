@@ -14,8 +14,8 @@ import ConfirmarEmail, { linkConfirmacao } from "@/components/ConfirmarEmail";
  *  completar -> quem entrou pelo Google ou Apple informa profissão e conselho (uma vez só)
  */
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
-// O botão do Google só aparece para todos quando GOOGLE_LIGADO = "1". Antes disso, só em teste (/login?testegoogle=1).
-const GOOGLE_LIGADO = process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1";
+// Botão do Google ligado para todos (para desligar, troque para false).
+const GOOGLE_LIGADO = true; // testado e aprovado em 01/12/2026
 const APPLE_LIGADO = process.env.NEXT_PUBLIC_APPLE_LOGIN === "1";
 
 type Passo = "inicio" | "senha" | "cadastro" | "completar";
