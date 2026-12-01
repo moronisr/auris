@@ -709,9 +709,6 @@ body:has(.lp) { overflow-x: clip; }
 
 /* Entrada no modelo "um passo por vez" (Google, Apple, e-mail) */
 .login-social { display: grid; gap: 10px; }
-.login-google { min-height: 44px; display: flex; justify-content: center; border-radius: 12px; overflow: hidden; color-scheme: normal; }
-.login-google iframe { margin: 0 auto !important; }
-.login-apple { width: 100%; min-height: 44px; gap: 10px; }
 .login-ou { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--suave); font-size: 13px; }
 .login-ou::before, .login-ou::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .14); }
 .login-email-chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 14px; margin: 0 0 14px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
@@ -726,3 +723,6 @@ body:has(.lp) { overflow-x: clip; }
 .rodape-legal a { text-decoration: none; transition: color .15s; }
 .rodape-legal a:hover { color: var(--tinta); }
 .rodape-sep { opacity: .6; }
+/* Botões sociais contornados (modelo Voa) */
+.login-social-btn, a.login-social-btn { width: 100%; min-height: 50px; gap: 12px; background: transparent; border: 1px solid rgba(255, 255, 255, .22); font-weight: 500; font-size: 16px; color: var(--tinta); }
+.login-social-btn:hover, a.login-social-btn:hover { background: rgba(255, 255, 255, .08); color: #fff; }

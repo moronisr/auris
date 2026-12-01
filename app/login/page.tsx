@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { PROFISSOES, ESPECIALIDADES_MEDICAS } from "@/lib/modelos";
@@ -7,13 +7,15 @@ import { planoPorId, DIAS_TESTE } from "@/lib/planos";
 import ConfirmarEmail, { linkConfirmacao } from "@/components/ConfirmarEmail";
 
 /**
- * Entrada do Auris no modelo "um passo por vez":
- *  inicio    -> Continuar com Google / (Apple, quando ligado) / ou e-mail
+ * Entrada do Auris no modelo da Voa:
+ *  inicio    -> Continuar com Google / ou e-mail (a Apple fica desligada até assinarmos a conta de desenvolvedor)
  *  senha     -> quem já tem conta digita a senha
  *  cadastro  -> quem é novo completa nome, profissão, conselho e senha
  *  completar -> quem entrou pelo Google ou Apple informa profissão e conselho (uma vez só)
  */
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
+// O botão do Google só aparece para todos quando GOOGLE_LIGADO = "1". Antes disso, só em teste (/login?testegoogle=1).
+const GOOGLE_LIGADO = process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1";
 const APPLE_LIGADO = process.env.NEXT_PUBLIC_APPLE_LOGIN === "1";
 
 type Passo = "inicio" | "senha" | "cadastro" | "completar";
@@ -28,16 +30,16 @@ function traduzir(msg: string): string {
   return msg;
 }
 
-async function sha256(texto: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+function IconeGoogle() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+    </svg>
+  );
 }
-
-type GoogleId = {
-  initialize: (o: Record<string, unknown>) => void;
-  renderButton: (el: HTMLElement, o: Record<string, unknown>) => void;
-};
-declare global { interface Window { google?: { accounts: { id: GoogleId } } } }
 
 function IconeApple() {
   return (
@@ -61,9 +63,8 @@ export default function Login() {
   const [conselho, setConselho] = useState("");
   const [msg, setMsg] = useState<{ tipo: "erro" | "ok"; texto: string } | null>(null);
   const [carregando, setCarregando] = useState(false);
+  const [googleTeste, setGoogleTeste] = useState(false);
   const [confirmar, setConfirmar] = useState<null | { email: string; senha?: string; recemEnviado: boolean }>(null);
-  const caixaGoogle = useRef<HTMLDivElement>(null);
-  const nonceBruto = useRef("");
 
   const entrarNoSistema = useCallback(() => {
     let p: string | null = null;
@@ -85,57 +86,22 @@ export default function Login() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    try {
+      if (q.get("testegoogle") === "1") sessionStorage.setItem("auris_teste_google", "1");
+      setGoogleTeste(sessionStorage.getItem("auris_teste_google") === "1");
+    } catch {}
     if (q.has("criar")) setQuerCriar(true);
     const p = q.get("plano");
     try {
       if (p && planoPorId(p) && !planoPorId(p)?.oculto) { sessionStorage.setItem("auris_plano", p); setPlanoEscolhido(p); setQuerCriar(true); }
       else setPlanoEscolhido(sessionStorage.getItem("auris_plano"));
     } catch {}
-    if (q.get("completar") === "1") aposEntrarSocial();
+    if (q.get("completar") === "1" || q.get("social") === "1") aposEntrarSocial();
+    if (q.get("google") === "erro") setMsg({ tipo: "erro", texto: "Não foi possível entrar com o Google. Tente de novo ou use o e-mail." });
     if (q.get("confirmado") === "1") setMsg({ tipo: "ok", texto: "E-mail confirmado! Agora entre com seu e-mail e senha." });
     if (q.get("link") === "outro-aparelho-senha") setMsg({ tipo: "erro", texto: "Abra o link de nova senha no mesmo aparelho em que você o pediu, ou peça um novo link aqui." });
     if (q.get("link") === "expirado") setMsg({ tipo: "erro", texto: "Este link expirou ou já foi usado. Se você já confirmou o e-mail, é só entrar. Senão, digite o e-mail e use “Confirmar meu e-mail” para receber um novo código." });
   }, [aposEntrarSocial]);
-
-  // Botão oficial do Google (a janela do Google mostra o nome Auris, não o endereço do banco de dados).
-  useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || passo !== "inicio" || confirmar) return;
-    let cancelado = false;
-    const montar = async () => {
-      if (cancelado || !window.google || !caixaGoogle.current) return;
-      nonceBruto.current = crypto.randomUUID() + crypto.randomUUID();
-      const nonce = await sha256(nonceBruto.current);
-      window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        nonce,
-        ux_mode: "popup",
-        callback: async (resp: { credential: string }) => {
-          setMsg(null);
-          setCarregando(true);
-          const { error } = await supabaseBrowser().auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: nonceBruto.current });
-          setCarregando(false);
-          if (error) return setMsg({ tipo: "erro", texto: "Não foi possível entrar com o Google. Tente de novo ou use o e-mail." });
-          aposEntrarSocial();
-        },
-      });
-      const largura = Math.min(400, Math.max(240, caixaGoogle.current.offsetWidth));
-      window.google.accounts.id.renderButton(caixaGoogle.current, {
-        theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with",
-        logo_alignment: "center", locale: "pt-BR", width: largura,
-      });
-    };
-    if (window.google) montar();
-    else {
-      let s = document.getElementById("gsi-script") as HTMLScriptElement | null;
-      if (!s) {
-        s = document.createElement("script");
-        s.id = "gsi-script"; s.src = "https://accounts.google.com/gsi/client"; s.async = true;
-        document.head.appendChild(s);
-      }
-      s.addEventListener("load", montar);
-    }
-    return () => { cancelado = true; };
-  }, [passo, confirmar, aposEntrarSocial]);
 
   async function entrarApple() {
     setMsg(null);
@@ -205,7 +171,8 @@ export default function Login() {
     cadastro: "Só mais alguns dados e você começa.",
     completar: "Falta pouco: estes dados aparecem nas suas fichas.",
   }[passo];
-  const temSocial = !!GOOGLE_CLIENT_ID || APPLE_LIGADO;
+  const mostrarGoogle = !!GOOGLE_CLIENT_ID && (GOOGLE_LIGADO || googleTeste);
+  const temSocial = mostrarGoogle || APPLE_LIGADO;
   const voltar = () => { setPasso("inicio"); setSenha(""); setMsg(null); };
 
   const camposProfissionais = (
@@ -257,9 +224,13 @@ export default function Login() {
         <>
           {temSocial && (
             <div className="login-social">
-              {GOOGLE_CLIENT_ID && <div ref={caixaGoogle} className="login-google" />}
+              {mostrarGoogle && (
+                <a href="/auth/google/iniciar" className="btn btn-sec login-social-btn" onClick={() => setCarregando(true)}>
+                  <IconeGoogle /> Continuar com Google
+                </a>
+              )}
               {APPLE_LIGADO && (
-                <button type="button" className="btn-sec login-apple" onClick={entrarApple}>
+                <button type="button" className="btn-sec login-social-btn" onClick={entrarApple}>
                   <IconeApple /> Continuar com Apple
                 </button>
               )}
