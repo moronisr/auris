@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     body: new URLSearchParams({
       code,
       client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "",
-      client_secret: process.env.GOOGLE_OAUTH_SECRET || process.env.GOOGLE_CLIENT_SECRET || "",
+      client_secret: process.env.GOOGLE_OAUTH_SECRET || "",
       redirect_uri: `${url.origin}/auth/google`,
       grant_type: "authorization_code",
     }),
