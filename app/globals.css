@@ -689,7 +689,7 @@ body:has(.lp) { overflow-x: clip; }
 .cal-fundo { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(3, 8, 5, .45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: cal-entra .18s ease; }
 .cal-janela { width: min(360px, 100%); padding: 18px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(12, 26, 17, .82); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(111, 208, 143, .08) inset; animation: cal-sobe .22s ease; }
 .cal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.cal-topo b { font-size: 16px; text-transform: capitalize; letter-spacing: -.2px; }
+.cal-topo b { font-size: 16px; letter-spacing: -.2px; }
 .cal-seta { min-height: 38px; width: 38px; padding: 0; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid var(--linha); color: var(--tinta); }
 .cal-seta:hover { background: rgba(111, 208, 143, .14); color: #fff; }
 .cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
