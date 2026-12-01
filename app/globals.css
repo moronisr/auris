@@ -730,3 +730,18 @@ body:has(.lp) { overflow-x: clip; }
 .cal-botao-campo { width: 100%; justify-content: flex-start; font-weight: 500; }
 .cal-botao.cal-vazio { color: var(--suave); }
 .cal-janela .cal-dia.cal-bloq { opacity: .25; cursor: not-allowed; background: transparent; }
+/* Logo do Auris fora da caixa de entrada */
+.login-logo-fora { display: block; text-decoration: none; }
+.login-logo-fora img { display: block; height: 40px; width: auto; }
+.login-logo-centro { width: max-content; margin: 7vh auto 22px; }
+.login-logo-centro + .login-caixa { margin-top: 0; }
+.login-logo-canto { position: absolute; top: 22px; left: 24px; }
+.login-logo-canto img { height: 30px; }
+.login-logo-canto + .login-caixa { margin-top: 13vh; }
+@media (max-width: 480px) {
+  .login-logo-centro { margin: 5vh auto 18px; }
+  .login-logo-centro img { height: 36px; }
+  .login-logo-canto { top: 18px; left: 20px; }
+  .login-logo-canto img { height: 26px; }
+  .login-logo-canto + .login-caixa { margin-top: 11vh; }
+}

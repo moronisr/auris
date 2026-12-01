@@ -206,10 +206,11 @@ export default function Login() {
   );
 
   return (
+    <>
+    <a href="/conheca" className="login-logo-fora login-logo-canto" aria-label="Auris">
+      <img src="/auris-logo.svg" alt="Auris" />
+    </a>
     <div className="login-caixa">
-      <div className="login-marca">
-        <img src="/auris-logo.svg" alt="Auris" className="marca-logo marca-logo-grande" />
-      </div>
       <h1>{titulo}</h1>
       <p className="login-desc">{descricao}</p>
       {planoEscolhido && planoPorId(planoEscolhido) && passo !== "senha" && (
@@ -297,5 +298,6 @@ export default function Login() {
         </>
       )}
     </div>
+    </>
   );
 }
