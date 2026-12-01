@@ -84,7 +84,7 @@ void main(){
   gl_FragColor = vec4(cor, a);
 }`;
 
-export default function OrbeVoz({ stream = null, tamanho = 260 }: { stream?: MediaStream | null; tamanho?: number }) {
+export default function OrbeVoz({ stream = null, tamanho = 260, velocidade = 1 }: { stream?: MediaStream | null; tamanho?: number; velocidade?: number }) {
   const tela = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -146,10 +146,10 @@ export default function OrbeVoz({ stream = null, tamanho = 260 }: { stream?: Med
     const quadro = (ms: number) => {
       raf = 0;
       const s = (ms - inicio) / 1000;
-      const alvo = volume(s);
+      const alvo = volume(s * velocidade);
       nivel += (alvo - nivel) * (alvo > nivel ? 0.06 : 0.025);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(uT, s);
+      gl.uniform1f(uT, s * velocidade);
       gl.uniform1f(uN, nivel);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (visivel && !parado) raf = requestAnimationFrame(quadro);
@@ -158,7 +158,7 @@ export default function OrbeVoz({ stream = null, tamanho = 260 }: { stream?: Med
     io.observe(cv);
     raf = requestAnimationFrame(quadro);
     return () => { if (raf) cancelAnimationFrame(raf); io.disconnect(); audioCtx?.close().catch(() => {}); };
-  }, [stream, tamanho]);
+  }, [stream, tamanho, velocidade]);
 
   return <canvas ref={tela} className="orbe-voz" style={{ width: tamanho, height: tamanho }} aria-hidden="true" />;
 }

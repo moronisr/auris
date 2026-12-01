@@ -25,17 +25,17 @@ export default function LpGravacao() {
   return (
     <div className="lp-mock" aria-hidden="true">
       <div className="lp-mock-topo"><span className="lp-ponto" /> Gravando consulta <span className="lp-tempo">{mm}:{ss}</span></div>
-      <div className="lp-orbe"><OrbeVoz tamanho={210} /></div>
+      <div className="lp-orbe"><OrbeVoz tamanho={210} velocidade={1.45} /></div>
       <div className="lp-mock-ficha">
-        <div className="lp-mock-linha" style={{ animationDelay: ".2s" }}><b>Queixa principal</b><span>Dor de garganta e febre há 2 dias.</span></div>
-        <div className="lp-mock-linha" style={{ animationDelay: ".9s" }}><b>Exame físico</b><span>Temperatura 38,2 °C. Garganta avermelhada, sem pus. Pulmões sem alterações.</span></div>
-        <div className="lp-mock-linha" style={{ animationDelay: "1.6s" }}><b>Hipótese</b><span>Faringite viral.</span></div>
-        <div className="lp-mock-linha" style={{ animationDelay: "2.3s" }}><b>Conduta</b><span>Paracetamol se febre ou dor, hidratação e repouso. Retorno se piorar ou se a febre passar de 3 dias.</span></div>
+        <div className="lp-mock-linha" style={{ animationDelay: ".15s" }}><b>Queixa principal</b><span>Dor de garganta e febre há 2 dias.</span></div>
+        <div className="lp-mock-linha" style={{ animationDelay: ".5s" }}><b>Exame físico</b><span>Temperatura 38,2 °C. Garganta avermelhada, sem pus. Pulmões sem alterações.</span></div>
+        <div className="lp-mock-linha" style={{ animationDelay: ".85s" }}><b>Hipótese</b><span>Faringite viral.</span></div>
+        <div className="lp-mock-linha" style={{ animationDelay: "1.2s" }}><b>Conduta</b><span>Paracetamol se febre ou dor, hidratação e repouso. Retorno se piorar ou se a febre passar de 3 dias.</span></div>
       </div>
-      <div className="lp-mock-pe" style={{ animationDelay: "3s" }}><span className="lp-ok">{V} Ficha pronta para revisar</span></div>
+      <div className="lp-mock-pe" style={{ animationDelay: "1.55s" }}><span className="lp-ok">{V} Ficha pronta para revisar</span></div>
       <div className="lp-mock-extras">
         {EXTRAS.map(([icone, texto], i) => (
-          <div key={texto} className="lp-extra" style={{ animationDelay: `${3.3 + i * 0.12}s` }}><span className="lp-extra-icone">{icone}</span>{texto}</div>
+          <div key={texto} className="lp-extra" style={{ animationDelay: `${1.75 + i * 0.08}s` }}><span className="lp-extra-icone">{icone}</span>{texto}</div>
         ))}
       </div>
     </div>
