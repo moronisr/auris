@@ -668,3 +668,10 @@ body:has(.lp) { overflow-x: clip; }
   .lp-passos .lp-cartao .lp-icone { grid-row: span 2; }
   .lp-passos .lp-cartao b { margin: 2px 0 4px; }
 }
+
+.lp-secao-curta { padding: 24px 0 8px; }
+.lp-fluxo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.lp-fluxo-passo { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--linha); background: rgba(10, 22, 14, .4); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.lp-fluxo-passo b { display: block; font-size: 15px; }
+.lp-fluxo-passo p { margin: 2px 0 0; font-size: 13px; color: var(--suave); }
+@media (max-width: 860px) { .lp-fluxo { grid-template-columns: 1fr; gap: 8px; } }

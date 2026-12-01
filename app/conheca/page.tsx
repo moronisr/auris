@@ -49,7 +49,7 @@ const AREAS: [React.ReactNode, string][] = [
 ];
 
 const NIVEL: Record<string, number> = { essencial: 1, profissional: 2, completo: 3 };
-const IDEAL: Record<string, string> = { essencial: "Para o consultório presencial", profissional: "Presencial e teleconsulta", completo: "Todos os recursos do Auris" };
+const IDEAL: Record<string, string> = { essencial: "Para o consultório presencial", profissional: "Presencial e teleconsulta", completo: "Todos os recursos, mais qualidade no seu dia" };
 const RECURSOS_LP: [string, number][] = [
   ["Consultas ilimitadas", 1],
   ["Ficha preenchida por voz, com revisão", 1],
@@ -89,7 +89,7 @@ export default function Conheca() {
           <p className="lp-sub">Grave a consulta e receba a ficha pronta para revisar, com receita assinada pelo gov.br. Sem digitar durante o atendimento.</p>
           <div className="lp-cta">
             <a href="#planos" className="btn lp-btn">Testar {DIAS_TESTE} dias grátis</a>
-            <a href="#como-funciona" className="lp-link">Ver como funciona</a>
+            <a href="#planos" className="lp-link">Ver os planos</a>
           </div>
           <p className="lp-nota">Sem instalar nada. Funciona no computador e no celular.</p>
         </div>
@@ -98,45 +98,38 @@ export default function Conheca() {
         </div>
       </section>
 
-      {/* 2. Planos (logo depois da abertura) */}
-      <section id="planos" className="lp-secao">
-        <h2 className="lp-titulo">Escolha seu plano e teste {DIAS_TESTE} dias grátis</h2>
-        <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
-        <div className="lp-planos">
-          {planos.map((p) => (
-            <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
-              {p.destaque && <span className="lp-plano-tag">Mais escolhido</span>}
-              <b className="lp-plano-nome">{p.nome}</b>
-              <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
-              <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>
-              <span className="lp-plano-dia">menos de {(Math.ceil((p.valor / 30) * 10) / 10).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 })} por dia</span>
-              <a href={linkTeste(p.id)} className={`btn lp-btn${p.destaque ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
-              <ul className="lp-plano-lista">
-                {RECURSOS_LP.map(([nome, nivel]) => {
-                  const tem = NIVEL[p.id] >= nivel;
-                  return <li key={nome} className={tem ? "" : "lp-falta"}>{tem ? I.check : <span className="lp-traco" aria-hidden="true" />}<span>{nome}</span>{!tem && <span className="sr-only"> (não incluso)</span>}</li>;
-                })}
-              </ul>
-            </div>
-          ))}
+      {/* 2. Áreas atendidas */}
+      <section className="lp-secao">
+        <h2 className="lp-titulo">Feito para a sua área</h2>
+        <div className="lp-faixa-areas">
+          <div className="lp-faixa-total">
+            <b>+75</b>
+            <span>áreas da saúde, cada uma com a sua ficha</span>
+            <small>55 especialidades médicas e 20 profissões</small>
+          </div>
+          <div className="lp-faixa-trilhos">
+            {[ESPEC_LP, PROF_LP].map((lista, n) => (
+              <div key={n} className={`lp-trilho${n ? " lp-trilho-volta" : ""}`}>
+                <div className="lp-trilho-conteudo" style={{ animationDuration: `${Math.round(lista.length * 4)}s` }}>
+                  {[...lista, ...lista].map((x, i) => <span key={i}>{x}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <p className="lp-clinica lp-centro">Clínica com 6 ou mais profissionais? <a href="mailto:contato@aurismed.com.br?subject=Auris%20para%20cl%C3%ADnica">Fale com a gente</a> sobre o plano para clínicas.</p>
-        <p className="lp-nota lp-centro">Você cadastra o cartão no início. A primeira cobrança acontece só no fim dos {DIAS_TESTE} dias, com data e valor mostrados antes.</p>
       </section>
 
-      {/* 3. Como funciona */}
-      <section id="como-funciona" className="lp-secao">
-        <h2 className="lp-titulo">Como funciona</h2>
-        <div className="lp-passos">
+      {/* 3. Como funciona (uma fileira) */}
+      <section id="como-funciona" className="lp-secao lp-secao-curta">
+        <div className="lp-fluxo">
           {[
-            [I.mic, "1. Grave", "Aperte gravar e converse com o paciente como sempre. Ou dite depois da consulta."],
-            [I.ficha, "2. Revise", "A ficha chega organizada para a sua área. Você confere, ajusta e aprova."],
-            [I.assinar, "3. Assine e envie", "Receita e documentos assinados pelo gov.br, prontos para o paciente."],
-          ].map(([icone, t, d]) => (
-            <div key={t as string} className="lp-cartao">
+            [I.mic, "Grave", "Converse com o paciente como sempre."],
+            [I.ficha, "Revise", "A ficha chega pronta para a sua área."],
+            [I.assinar, "Assine e envie", "Receita e documentos pelo gov.br."],
+          ].map(([icone, t, d], i) => (
+            <div key={t as string} className="lp-fluxo-passo">
               <span className="lp-icone">{icone}</span>
-              <b>{t}</b>
-              <p>{d}</p>
+              <div><b>{i + 1}. {t}</b><p>{d}</p></div>
             </div>
           ))}
         </div>
@@ -157,54 +150,32 @@ export default function Conheca() {
         </section>
       )}
 
-      {/* 4. O que muda */}
-      <section className="lp-secao">
-        <h2 className="lp-titulo">O que muda no seu dia</h2>
-        <div className="lp-grade">
-          {[
-            [I.tempo, "Menos tela, mais paciente", "Você olha para o paciente, não para o teclado."],
-            [I.ficha, "Ficha completa e organizada", "Modelos para cada área da saúde, no seu jeito de escrever."],
-            [I.video, "Teleconsulta com sala própria", "O paciente entra pelo link, sem instalar aplicativo."],
-            [I.agenda, "Agenda que se paga sozinha", "O paciente marca e paga antes. A consulta só é confirmada depois do pagamento."],
-          ].map(([icone, t, d]) => (
-            <div key={t as string} className="lp-cartao lp-cartao-linha">
-              <span className="lp-icone">{icone}</span>
-              <div><b>{t}</b><p>{d}</p></div>
+      {/* 4. Planos */}
+      <section id="planos" className="lp-secao">
+        <h2 className="lp-titulo">Escolha seu plano e teste {DIAS_TESTE} dias grátis</h2>
+        <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
+        <div className="lp-planos">
+          {planos.map((p) => (
+            <div key={p.id} className={`lp-plano${p.id === "completo" ? " lp-plano-destaque" : ""}`}>
+              {p.id === "completo" && <span className="lp-plano-tag">Recomendado</span>}
+              <b className="lp-plano-nome">{p.nome}</b>
+              <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
+              <span className="lp-plano-valor">{reais(p.valor)}<small> por mês</small></span>
+              <a href={linkTeste(p.id)} className={`btn lp-btn${p.id === "completo" ? "" : " lp-btn-sec"}`}>Testar {DIAS_TESTE} dias grátis</a>
+              <ul className="lp-plano-lista">
+                {RECURSOS_LP.map(([nome, nivel]) => {
+                  const tem = NIVEL[p.id] >= nivel;
+                  return <li key={nome} className={tem ? "" : "lp-falta"}>{tem ? I.check : <span className="lp-traco" aria-hidden="true" />}<span>{nome}</span>{!tem && <span className="sr-only"> (não incluso)</span>}</li>;
+                })}
+              </ul>
             </div>
           ))}
         </div>
-        {VARIANTE_AREAS === "A" ? (<>
-        <div className="lp-numeros">
-          <div className="lp-numero"><b>55</b><span>especialidades médicas</span></div>
-          <div className="lp-numero"><b>20</b><span>profissões da saúde</span></div>
-          <div className="lp-numero"><b>+75</b><span>áreas com ficha própria</span></div>
-        </div>
-        <div className="lp-areas-icones">
-          {AREAS.map(([icone, nome]) => (
-            <div key={nome} className="lp-area"><span className="lp-area-icone">{icone}</span><span>{nome}</span></div>
-          ))}
-        </div>
-        </>) : (
-        <div className="lp-faixa-areas">
-          <div className="lp-faixa-total">
-            <b>+75</b>
-            <span>áreas da saúde, cada uma com a sua ficha</span>
-            <small>55 especialidades médicas e 20 profissões</small>
-          </div>
-          <div className="lp-faixa-trilhos">
-            {[ESPEC_LP, PROF_LP].map((lista, n) => (
-              <div key={n} className={`lp-trilho${n ? " lp-trilho-volta" : ""}`}>
-                <div className="lp-trilho-conteudo" style={{ animationDuration: `${Math.round(lista.length * 4)}s` }}>
-                  {[...lista, ...lista].map((x, i) => <span key={i}>{x}</span>)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        )}
+        <p className="lp-clinica lp-centro">Clínica com 6 ou mais profissionais? <a href="mailto:contato@aurismed.com.br?subject=Auris%20para%20cl%C3%ADnica">Fale com a gente</a> sobre o plano para clínicas.</p>
+        <p className="lp-nota lp-centro">Você cadastra o cartão no início. A primeira cobrança acontece só no fim dos {DIAS_TESTE} dias, com data e valor mostrados antes.</p>
       </section>
 
-      {/* 5. Segurança */}
+      {/* 5. Segurança, logo depois do preço */}
       <section className="lp-secao">
         <h2 className="lp-titulo">Seus dados, sob seu controle</h2>
         <div className="lp-grade">
