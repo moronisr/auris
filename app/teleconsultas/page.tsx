@@ -1,4 +1,5 @@
 "use client";
+import CalendarioAuris, { isoData } from "@/components/CalendarioAuris";
 import { useAcesso } from "@/lib/useAcesso";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -177,7 +178,7 @@ export default function Teleconsultas() {
           </div>
           <div data-ajuda="tc-quando">
             <label htmlFor="tc-data">Data</label>
-            <input id="tc-data" type="date" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} />
+            <CalendarioAuris id="tc-data" larguraTotal valor={form.data} minimo={isoData(new Date())} rotulo="Escolher data" aoEscolher={(d) => setForm({ ...form, data: d })} />
           </div>
           <div>
             <label htmlFor="tc-hora">Hora</label>

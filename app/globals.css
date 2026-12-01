@@ -726,3 +726,7 @@ body:has(.lp) { overflow-x: clip; }
 /* Botões sociais contornados (modelo Voa) */
 .login-social-btn, a.login-social-btn { width: 100%; min-height: 50px; gap: 12px; background: transparent; border: 1px solid rgba(255, 255, 255, .22); font-weight: 500; font-size: 16px; color: var(--tinta); }
 .login-social-btn:hover, a.login-social-btn:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+/* Calendário do Auris usado como campo de formulário (ex.: data da teleconsulta) */
+.cal-botao-campo { width: 100%; justify-content: flex-start; font-weight: 500; }
+.cal-botao.cal-vazio { color: var(--suave); }
+.cal-janela .cal-dia.cal-bloq { opacity: .25; cursor: not-allowed; background: transparent; }
