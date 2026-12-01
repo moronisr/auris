@@ -745,3 +745,9 @@ body:has(.lp) { overflow-x: clip; }
   .login-logo-canto img { height: 26px; }
   .login-logo-canto + .login-caixa { margin-top: 11vh; }
 }
+
+/* Planos da /conheca: Max premium (borda e selo dourados), Pro com borda verde, Essencial neutro */
+.lp-plano-completo { border-color: rgba(226, 192, 116, .75); box-shadow: 0 0 0 1px rgba(226, 192, 116, .35), 0 0 28px rgba(226, 192, 116, .22), 0 24px 50px rgba(0, 0, 0, .35); }
+.lp-plano-completo .lp-plano-ideal { color: #E6C987; }
+.lp-plano-profissional { border-color: rgba(111, 208, 143, .55); box-shadow: 0 0 0 1px rgba(111, 208, 143, .22), 0 20px 44px rgba(0, 0, 0, .28); }
+.selo-plano.selo-plano-lp { color: #2A1E07; background: linear-gradient(135deg, #F6E3B0 0%, #E2C074 50%, #C49A45 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 6px 20px rgba(226, 192, 116, .4); }

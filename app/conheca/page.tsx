@@ -158,7 +158,7 @@ export default function Conheca() {
         <p className="lp-sub lp-centro">Consultas ilimitadas em todos os planos. Nada é cobrado durante o teste.</p>
         <div className="lp-planos">
           {planos.map((p) => (
-            <div key={p.id} className={`lp-plano${p.destaque ? " lp-plano-destaque" : ""}`}>
+            <div key={p.id} className={`lp-plano lp-plano-${p.id}${p.destaque ? " lp-plano-destaque" : ""}`}>
               {p.destaque && <SeloPlano className="selo-plano-lp" />}
               <b className="lp-plano-nome">{p.nome}</b>
               <span className="lp-plano-ideal">{IDEAL[p.id]}</span>
