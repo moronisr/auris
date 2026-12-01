@@ -71,7 +71,8 @@ const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", curr
 const linkTeste = (plano: string) => `/login?criar=1&plano=${plano}`;
 
 export default function Conheca() {
-  const planos = PLANOS.filter((p) => !p.oculto);
+  // Ordem do mais caro ao mais barato: Max, Pro, Essencial (no computador e no celular).
+  const planos = PLANOS.filter((p) => !p.oculto).sort((a, b) => b.valor - a.valor);
   return (
     <div className="lp">
       <header className="lp-topo">

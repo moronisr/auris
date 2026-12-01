@@ -650,7 +650,7 @@ body:has(.lp) { overflow-x: clip; }
 .lp-plano-destaque { transform: translateY(-10px); background: rgba(14, 34, 21, .65); }
 .lp-clinica { font-size: 14px; color: var(--suave); margin-top: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 860px) { .lp-plano-destaque { transform: none; order: -1; } }
+@media (max-width: 860px) { .lp-plano-destaque { transform: none; } }
 
 /* Barra fixa no celular: Testar 7 dias grátis sempre à vista */
 .lp-barra-fixa { display: none; }
